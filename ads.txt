@@ -4,3 +4,4 @@ subdomain=mortgage.dataindp.com
 subdomain=propertytax.dataindp.com
 subdomain=insurance.dataindp.com
 subdomain=solar.dataindp.com
+subdomain=costofliving.dataindp.com
