@@ -110,6 +110,14 @@ async function renderMortgageChart() {
         }
       }
     });
+
+    // 🆕 차트 데이터 최신 날짜 표시 (데이터가 얼마나 최신인지 알려줌)
+    const trendNote = document.getElementById('mortgage-trend-note');
+    if (trendNote && observations.length > 0) {
+      const lastObs = observations[observations.length - 1];
+      const throughDate = new Date(lastObs.date + 'T00:00:00');
+      trendNote.textContent = `Data through ${throughDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · Source: FRED`;
+    }
   } catch (e) { 
     console.error('Chart error', e); 
     // 🆕 데이터가 없을 경우 차트 영역에 안내 문구 표시
@@ -137,6 +145,19 @@ async function fetchDashboardData() {
 
     dashboardData = housingJson.counties || {};
     globalMortgageRate = housingJson.metadata.mortgage_rate_30yr || globalMortgageRate;
+
+    // 🆕 최신 금리 표시 (사용자가 금리 데이터의 최신성을 알 수 있게)
+    const rateNote = document.getElementById('dash-rate-note');
+    if (rateNote) {
+      let rateText = `30-Yr Fixed Rate: ${globalMortgageRate}%`;
+      const asof = housingJson.metadata.mortgage_rate_asof;
+      if (asof) {
+        const asofDate = new Date(asof + 'T00:00:00');
+        rateText += ` (as of ${asofDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`;
+      }
+      rateNote.textContent = rateText;
+      rateNote.style.display = 'inline';
+    }
 
     // 🆕 최신 업데이트 날짜 표시
     if (housingJson.metadata.generated_at) {

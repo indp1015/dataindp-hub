@@ -46,6 +46,7 @@
       <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">
         <h2 style="margin: 0; border: none; padding: 0;">🏡 True Cost of Homeownership Dashboard</h2>
         <span id="last-updated" style="font-size: 0.8em; color: #888; background: #f0f4f8; padding: 4px 8px; border-radius: 4px;">Data updated: Loading...</span>
+        <span id="dash-rate-note" style="font-size: 0.8em; color: #888; background: #f0f4f8; padding: 4px 8px; border-radius: 4px; margin-left: 6px; display: none;"></span>
       </div>
       
       <p>Select a county to see the complete financial picture. You can also add a second county to compare them side-by-side.</p>
@@ -217,7 +218,7 @@
         <div style="height: 180px; width: 100%;">
           <canvas id="mortgageChart"></canvas>
         </div>
-        <p style="font-size: 0.75em; color: #888; margin-top: 10px; text-align: right;">Source: FRED</p>
+        <p style="font-size: 0.75em; color: #888; margin-top: 10px; text-align: right;"><span id="mortgage-trend-note">Source: FRED</span></p>
       </div>
     </div>
 
