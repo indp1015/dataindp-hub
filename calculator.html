@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affordability Gap Calculator — Compare Your Budget to Any U.S. County | Data in DP</title>
+  <meta name="description" content="Free affordability gap calculator covering 3,134 U.S. counties. Enter your household income, pick a county, and instantly see the gap between what you can afford and the median home value — plus how typical newcomer households fare.">
+
+  <link rel="canonical" href="https://dataindp.com/calculator.html">
+  <meta property="og:title" content="Affordability Gap Calculator — Data in DP">
+  <meta property="og:description" content="Pick any U.S. county, enter your income, and see the price gap between your budget and local home values — in one number.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dataindp.com/calculator.html">
+
+  <!-- AdSense & Analytics (허브 공통) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Affordability Gap Calculator",
+    "url": "https://dataindp.com/calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare your home-buying budget to median home values in any of 3,134 U.S. counties, and see how typical newcomer households fare.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Data in DP", "url": "https://dataindp.com/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gap-cta { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .gap-cta:hover { background: #16405f; }
+    .verdict-list { padding-left: 20px; }
+    .verdict-list li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Affordability Gap Calculator</h1>
+      <p class="subtitle">Pick any of <strong>3,134 U.S. counties</strong>, enter your household income, and see the gap between what you can afford and what homes actually cost there — in one number.</p>
+    </header>
+
+    <div class="content-section">
+      <div id="gap-calculator-root"></div>
+      <noscript>
+        <p>This interactive calculator requires JavaScript. You can still browse the
+        full county rankings in the <a href="/report.html">Newcomer Affordability Gap Report</a>.</p>
+      </noscript>
+    </div>
+
+    <div class="content-section">
+      <h2>How the gap is calculated</h2>
+      <p>The calculator starts from your annual household income and applies a
+      <strong>30% housing budget</strong> — the widely used standard for affordability —
+      to estimate your maximum monthly principal-and-interest payment. At current
+      mortgage rates and a 20% down payment, that payment converts into a maximum
+      purchase price. The <strong>gap</strong> is the difference between that price and
+      the <strong>median home value</strong> in the county you pick, expressed as a
+      percentage of the median:</p>
+      <p style="background:#f0f4f8;padding:12px 16px;border-left:4px solid var(--primary);border-radius:6px;">
+        <strong>Gap %</strong> = (Median home value − Your buying power) ÷ Median home value × 100
+      </p>
+      <p>A gap of <strong>0%</strong> means the median home is exactly within your budget.
+      A <strong>negative gap</strong> means you have cushion to spare. A <strong>positive
+      gap</strong> means the median home costs more than you can finance at current rates.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>What the verdicts mean</h2>
+      <ul class="verdict-list">
+        <li><strong style="color:#16a34a;">Affordable</strong> — the median home is well within your budget (gap of −15% or better).</li>
+        <li><strong style="color:#d97706;">Slight stretch</strong> — within reach, but leaves limited margin for taxes, insurance, and upkeep.</li>
+        <li><strong style="color:#ea580c;">Stretched</strong> — the median home meaningfully exceeds a 30%-of-income payment.</li>
+        <li><strong style="color:#dc2626;">Priced out</strong> — the median home is far beyond your budget at current rates (+45% or more).</li>
+      </ul>
+      <p>The same math is applied to the <strong>typical household moving into that county</strong>
+      (from IRS migration data), so you can see whether you arrive in a stronger or weaker
+      position than the average newcomer.</p>
+      <a class="gap-cta" href="/report.html">See the full county rankings →</a>
+    </div>
+
+    <div class="content-section">
+      <h2>Where the data comes from</h2>
+      <p>Median home values come from the <strong>U.S. Census Bureau (ACS)</strong>, newcomer
+      household incomes from <strong>IRS SOI migration statistics</strong>, and mortgage rates
+      from <strong>FRED (MORTGAGE30US)</strong>. The dataset and methodology are shared across
+      the Data in DP network — the same numbers power the
+      <a href="https://housing.dataindp.com">housing platform</a> and the
+      <a href="https://mortgage.dataindp.com">mortgage tools</a>. For formulas and caveats, see
+      the <a href="/methodology.html">methodology page</a>.</p>
+      <p>This tool is for education and research. It is not financial advice.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Data Analysis &amp; Editorial Team:</strong> This page is maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- 공유 계산 엔진 + 위젯 (단일 소스: housing.dataindp.com 호스팅) -->
+  <script src="https://housing.dataindp.com/static/gap_core.js"></script>
+  <script src="https://housing.dataindp.com/static/gap_calculator.js"></script>
+</body>
+</html>
