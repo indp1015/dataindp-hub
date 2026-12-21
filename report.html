@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newcomer Affordability Gap Report — Where Movers Can Still Afford the Median Home</title>
+  <meta name="description" content="We match IRS mover incomes to local home prices in 3,100+ U.S. counties and ask one question: can the average household moving in afford the median home? Ranked Top 50 most and least affordable.">
+  <link rel="canonical" href="https://dataindp.com/report.html">
+  <meta property="og:title" content="Newcomer Affordability Gap Report — U.S. Counties Ranked">
+  <meta property="og:description" content="IRS mover income × local median home price × live mortgage rates, ranked for 3,100+ counties. A network-exclusive metric.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dataindp.com/report.html">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Newcomer Affordability Gap — U.S. Counties", "description": "County-level gap between local median home prices and the buying power of the average household moving in (IRS mover income, 30% housing budget, 20% down, current 30-year fixed rate).", "url": "https://dataindp.com/report.html", "creator": {"@type": "Organization", "name": "Data in DP"}, "temporalCoverage": "2021-2022", "keywords": ["affordability", "housing", "migration", "mortgage rates", "counties"]}</script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .report-table { width: 100%; border-collapse: collapse; font-size: 0.92em; margin: 18px 0; }
+    .report-table th { background: #f0f4f8; color: var(--primary); text-align: left; padding: 9px 10px; border-bottom: 2px solid var(--primary); white-space: nowrap; }
+    .report-table td { padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: middle; }
+    .report-table tr:hover td { background: #f8fafc; }
+    .report-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 0.78em; font-weight: bold; white-space: nowrap; }
+    .badge-affordable { background: #e8f5e9; color: #27ae60; }
+    .badge-slight_stretch { background: #fff8e1; color: #b7791f; }
+    .badge-stretched { background: #fff3e0; color: #d35400; }
+    .badge-priced_out { background: #fdecea; color: #c0392b; }
+    .gap-pos { color: #c0392b; font-weight: bold; }
+    .gap-neg { color: #27ae60; font-weight: bold; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin: 20px 0; }
+    .stat-box { background: #f8f9fa; border-radius: 10px; padding: 15px; text-align: center; }
+    .stat-box .v { font-size: 1.45em; font-weight: bold; color: var(--primary); }
+    .stat-box .l { font-size: 0.78em; color: #666; margin-top: 3px; }
+    .county-link { font-weight: 600; color: var(--primary); text-decoration: none; }
+    .county-link:hover { text-decoration: underline; }
+    .explore a { font-size: 0.85em; color: var(--primary); text-decoration: none; white-space: nowrap; }
+    .explore a:hover { text-decoration: underline; }
+    .update-note { font-size: 0.85em; color: #666; background: #f0f4f8; padding: 8px 12px; border-radius: 6px; display: inline-block; }
+    @media (max-width: 768px) { .report-table { font-size: 0.8em; } .report-table th, .report-table td { padding: 6px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚚 Newcomer Affordability Gap Report</h1>
+      <p class="subtitle">Where can the <strong>average household moving in</strong> still afford the median home? We matched <strong>IRS mover incomes</strong> to <strong>local home prices</strong> and <strong>live mortgage rates</strong> across 3,134 U.S. counties.</p>
+    </header>
+
+    <!-- Key stats -->
+    <div class="content-section">
+      <h2>📋 The Metric, In One Paragraph</h2>
+      <p>
+        Most affordability rankings compare <em>local residents'</em> incomes to local prices. We flip the question:
+        <strong>the typical household that actually moved into a county (IRS Statistics of Income migration data)
+        earns $68,032 a year on average — at today's 7.15% 30-year fixed rate with a 30% housing budget
+        and 20% down, that income buys $314,776.</strong> The Newcomer Affordability Gap is how the
+        county's median home price compares to that buying power. Negative means newcomers arrive with a cushion;
+        positive means the median home costs more than they can finance.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="v">3,134</div><div class="l">Counties measured</div></div>
+        <div class="stat-box"><div class="v gap-neg">-40.0%</div><div class="l">National median gap</div></div>
+        <div class="stat-box"><div class="v">92.6%</div><div class="l">Counties affordable to movers</div></div>
+        <div class="stat-box"><div class="v">0.4%</div><div class="l">Counties pricing movers out</div></div>
+        <div class="stat-box"><div class="v">Kansas</div><div class="l">Easiest state (median -59.7%)</div></div>
+        <div class="stat-box"><div class="v">Hawaii</div><div class="l">Hardest state (median +118.8%)</div></div>
+      </div>
+      <p class="update-note">
+        📅 Rates as of 2026-12-17 (FRED 30-Year Fixed). Mover incomes: IRS 2021-2022. Home prices: latest ACS 5-Year Estimates.
+      </p>
+    </div>
+
+    <!-- Most affordable -->
+    <div class="content-section">
+      <h2>✅ Top 50 Most Affordable Counties for Newcomers</h2>
+      <p>The median home here sits furthest <em>below</em> what the average incoming household can finance — the biggest cushion for buyers relocating in.</p>
+      <table class="report-table" id="tbl-most">
+        <thead>
+          <tr><th>#</th><th>County</th><th class="num">Gap</th><th class="num">Buying Power</th><th class="num">Median Price</th><th class="num">Mover Income</th><th>Verdict</th><th>Explore</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr data-fips="48433">
+            <td>1</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/stonewall-county-texas.html">Stonewall County, Texas</a></td>
+            <td class="num gap-neg">-85.0%</td>
+            <td class="num">$325,026</td>
+            <td class="num">$48,600</td>
+            <td class="num">$70,248</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/stonewall-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/stonewall-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48311">
+            <td>2</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mcmullen-county-texas.html">McMullen County, Texas</a></td>
+            <td class="num gap-neg">-84.3%</td>
+            <td class="num">$620,154</td>
+            <td class="num">$97,100</td>
+            <td class="num">$134,034</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mcmullen-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mcmullen-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20187">
+            <td>3</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/stanton-county-kansas.html">Stanton County, Kansas</a></td>
+            <td class="num gap-neg">-81.9%</td>
+            <td class="num">$375,570</td>
+            <td class="num">$67,800</td>
+            <td class="num">$81,172</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/stanton-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/stanton-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48101">
+            <td>4</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/cottle-county-texas.html">Cottle County, Texas</a></td>
+            <td class="num gap-neg">-80.5%</td>
+            <td class="num">$304,659</td>
+            <td class="num">$59,300</td>
+            <td class="num">$65,846</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/cottle-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/cottle-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48079">
+            <td>5</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/cochran-county-texas.html">Cochran County, Texas</a></td>
+            <td class="num gap-neg">-77.7%</td>
+            <td class="num">$238,717</td>
+            <td class="num">$53,200</td>
+            <td class="num">$51,594</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/cochran-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/cochran-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20089">
+            <td>6</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/jewell-county-kansas.html">Jewell County, Kansas</a></td>
+            <td class="num gap-neg">-77.3%</td>
+            <td class="num">$284,347</td>
+            <td class="num">$64,600</td>
+            <td class="num">$61,456</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/jewell-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/jewell-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20047">
+            <td>7</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/edwards-county-kansas.html">Edwards County, Kansas</a></td>
+            <td class="num gap-neg">-77.1%</td>
+            <td class="num">$309,827</td>
+            <td class="num">$70,900</td>
+            <td class="num">$66,963</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/edwards-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/edwards-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48487">
+            <td>8</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/wilbarger-county-texas.html">Wilbarger County, Texas</a></td>
+            <td class="num gap-neg">-75.9%</td>
+            <td class="num">$371,054</td>
+            <td class="num">$89,400</td>
+            <td class="num">$80,196</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/wilbarger-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/wilbarger-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="32011">
+            <td>9</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/eureka-county-nevada.html">Eureka County, Nevada</a></td>
+            <td class="num gap-neg">-75.7%</td>
+            <td class="num">$340,549</td>
+            <td class="num">$82,600</td>
+            <td class="num">$73,603</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/eureka-county-nevada.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/eureka-county-nevada.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48447">
+            <td>10</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/throckmorton-county-texas.html">Throckmorton County, Texas</a></td>
+            <td class="num gap-neg">-75.7%</td>
+            <td class="num">$368,236</td>
+            <td class="num">$89,500</td>
+            <td class="num">$79,587</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/throckmorton-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/throckmorton-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48151">
+            <td>11</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/fisher-county-texas.html">Fisher County, Texas</a></td>
+            <td class="num gap-neg">-75.6%</td>
+            <td class="num">$322,218</td>
+            <td class="num">$78,600</td>
+            <td class="num">$69,641</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/fisher-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/fisher-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="38019">
+            <td>12</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/cavalier-county-north-dakota.html">Cavalier County, North Dakota</a></td>
+            <td class="num gap-neg">-75.4%</td>
+            <td class="num">$510,859</td>
+            <td class="num">$125,800</td>
+            <td class="num">$110,412</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/cavalier-county-north-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/cavalier-county-north-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48283">
+            <td>13</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/la-salle-county-texas.html">La Salle County, Texas</a></td>
+            <td class="num gap-neg">-75.0%</td>
+            <td class="num">$390,621</td>
+            <td class="num">$97,800</td>
+            <td class="num">$84,425</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/la-salle-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/la-salle-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48125">
+            <td>14</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/dickens-county-texas.html">Dickens County, Texas</a></td>
+            <td class="num gap-neg">-74.9%</td>
+            <td class="num">$260,163</td>
+            <td class="num">$65,300</td>
+            <td class="num">$56,229</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/dickens-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/dickens-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46107">
+            <td>15</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/potter-county-south-dakota.html">Potter County, South Dakota</a></td>
+            <td class="num gap-neg">-74.3%</td>
+            <td class="num">$471,211</td>
+            <td class="num">$121,300</td>
+            <td class="num">$101,843</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/potter-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/potter-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20019">
+            <td>16</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/chautauqua-county-kansas.html">Chautauqua County, Kansas</a></td>
+            <td class="num gap-neg">-74.1%</td>
+            <td class="num">$252,959</td>
+            <td class="num">$65,500</td>
+            <td class="num">$54,672</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/chautauqua-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/chautauqua-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20033">
+            <td>17</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/comanche-county-kansas.html">Comanche County, Kansas</a></td>
+            <td class="num gap-neg">-74.1%</td>
+            <td class="num">$268,607</td>
+            <td class="num">$69,600</td>
+            <td class="num">$58,054</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/comanche-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/comanche-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="17059">
+            <td>18</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/gallatin-county-illinois.html">Gallatin County, Illinois</a></td>
+            <td class="num gap-neg">-74.0%</td>
+            <td class="num">$318,831</td>
+            <td class="num">$82,900</td>
+            <td class="num">$68,909</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/gallatin-county-illinois.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/gallatin-county-illinois.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46063">
+            <td>19</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/harding-county-south-dakota.html">Harding County, South Dakota</a></td>
+            <td class="num gap-neg">-74.0%</td>
+            <td class="num">$639,360</td>
+            <td class="num">$166,100</td>
+            <td class="num">$138,185</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/harding-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/harding-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48317">
+            <td>20</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/martin-county-texas.html">Martin County, Texas</a></td>
+            <td class="num gap-neg">-74.0%</td>
+            <td class="num">$672,863</td>
+            <td class="num">$174,800</td>
+            <td class="num">$145,426</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/martin-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/martin-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="17003">
+            <td>21</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/alexander-county-illinois.html">Alexander County, Illinois</a></td>
+            <td class="num gap-neg">-73.9%</td>
+            <td class="num">$228,844</td>
+            <td class="num">$59,800</td>
+            <td class="num">$49,460</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/alexander-county-illinois.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/alexander-county-illinois.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="54047">
+            <td>22</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mcdowell-county-west-virginia.html">McDowell County, West Virginia</a></td>
+            <td class="num gap-neg">-73.9%</td>
+            <td class="num">$191,477</td>
+            <td class="num">$50,000</td>
+            <td class="num">$41,384</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mcdowell-county-west-virginia.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mcdowell-county-west-virginia.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="19093">
+            <td>23</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/ida-county-iowa.html">Ida County, Iowa</a></td>
+            <td class="num gap-neg">-73.8%</td>
+            <td class="num">$416,231</td>
+            <td class="num">$108,900</td>
+            <td class="num">$89,960</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/ida-county-iowa.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/ida-county-iowa.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46121">
+            <td>24</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/todd-county-south-dakota.html">Todd County, South Dakota</a></td>
+            <td class="num gap-neg">-73.8%</td>
+            <td class="num">$205,839</td>
+            <td class="num">$53,900</td>
+            <td class="num">$44,488</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/todd-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/todd-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48169">
+            <td>25</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/garza-county-texas.html">Garza County, Texas</a></td>
+            <td class="num gap-neg">-73.8%</td>
+            <td class="num">$296,997</td>
+            <td class="num">$77,800</td>
+            <td class="num">$64,190</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/garza-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/garza-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20203">
+            <td>26</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/wichita-county-kansas.html">Wichita County, Kansas</a></td>
+            <td class="num gap-neg">-73.7%</td>
+            <td class="num">$377,023</td>
+            <td class="num">$99,300</td>
+            <td class="num">$81,486</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/wichita-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/wichita-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20157">
+            <td>27</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/republic-county-kansas.html">Republic County, Kansas</a></td>
+            <td class="num gap-neg">-73.5%</td>
+            <td class="num">$285,527</td>
+            <td class="num">$75,600</td>
+            <td class="num">$61,711</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/republic-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/republic-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="54101">
+            <td>28</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/webster-county-west-virginia.html">Webster County, West Virginia</a></td>
+            <td class="num gap-neg">-73.4%</td>
+            <td class="num">$286,392</td>
+            <td class="num">$76,100</td>
+            <td class="num">$61,898</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/webster-county-west-virginia.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/webster-county-west-virginia.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="35021">
+            <td>29</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/harding-county-new-mexico.html">Harding County, New Mexico</a></td>
+            <td class="num gap-neg">-73.1%</td>
+            <td class="num">$259,848</td>
+            <td class="num">$70,000</td>
+            <td class="num">$56,161</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/harding-county-new-mexico.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/harding-county-new-mexico.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20135">
+            <td>30</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/ness-county-kansas.html">Ness County, Kansas</a></td>
+            <td class="num gap-neg">-72.9%</td>
+            <td class="num">$331,393</td>
+            <td class="num">$89,700</td>
+            <td class="num">$71,624</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/ness-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/ness-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20025">
+            <td>31</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/clark-county-kansas.html">Clark County, Kansas</a></td>
+            <td class="num gap-neg">-72.8%</td>
+            <td class="num">$322,366</td>
+            <td class="num">$87,600</td>
+            <td class="num">$69,673</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/clark-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/clark-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="38067">
+            <td>32</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/pembina-county-north-dakota.html">Pembina County, North Dakota</a></td>
+            <td class="num gap-neg">-72.8%</td>
+            <td class="num">$438,254</td>
+            <td class="num">$119,200</td>
+            <td class="num">$94,720</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/pembina-county-north-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/pembina-county-north-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48461">
+            <td>33</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/upton-county-texas.html">Upton County, Texas</a></td>
+            <td class="num gap-neg">-72.6%</td>
+            <td class="num">$398,302</td>
+            <td class="num">$109,000</td>
+            <td class="num">$86,085</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/upton-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/upton-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20049">
+            <td>34</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/elk-county-kansas.html">Elk County, Kansas</a></td>
+            <td class="num gap-neg">-72.4%</td>
+            <td class="num">$248,258</td>
+            <td class="num">$68,500</td>
+            <td class="num">$53,656</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/elk-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/elk-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48255">
+            <td>35</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/karnes-county-texas.html">Karnes County, Texas</a></td>
+            <td class="num gap-neg">-72.2%</td>
+            <td class="num">$536,024</td>
+            <td class="num">$149,000</td>
+            <td class="num">$115,851</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/karnes-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/karnes-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46041">
+            <td>36</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/dewey-county-south-dakota.html">Dewey County, South Dakota</a></td>
+            <td class="num gap-neg">-71.9%</td>
+            <td class="num">$247,513</td>
+            <td class="num">$69,600</td>
+            <td class="num">$53,495</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/dewey-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/dewey-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48173">
+            <td>37</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/glasscock-county-texas.html">Glasscock County, Texas</a></td>
+            <td class="num gap-neg">-71.8%</td>
+            <td class="num">$868,310</td>
+            <td class="num">$245,200</td>
+            <td class="num">$187,668</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/glasscock-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/glasscock-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48335">
+            <td>38</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mitchell-county-texas.html">Mitchell County, Texas</a></td>
+            <td class="num gap-neg">-71.8%</td>
+            <td class="num">$303,720</td>
+            <td class="num">$85,800</td>
+            <td class="num">$65,643</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mitchell-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mitchell-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="13001">
+            <td>39</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/appling-county-georgia.html">Appling County, Georgia</a></td>
+            <td class="num gap-neg">-71.6%</td>
+            <td class="num">$270,272</td>
+            <td class="num">$76,700</td>
+            <td class="num">$58,414</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/appling-county-georgia.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/appling-county-georgia.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="48155">
+            <td>40</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/foard-county-texas.html">Foard County, Texas</a></td>
+            <td class="num gap-neg">-71.6%</td>
+            <td class="num">$248,980</td>
+            <td class="num">$70,700</td>
+            <td class="num">$53,812</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/foard-county-texas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/foard-county-texas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="38051">
+            <td>41</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mcintosh-county-north-dakota.html">McIntosh County, North Dakota</a></td>
+            <td class="num gap-neg">-71.5%</td>
+            <td class="num">$295,021</td>
+            <td class="num">$84,200</td>
+            <td class="num">$63,763</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mcintosh-county-north-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mcintosh-county-north-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="38091">
+            <td>42</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/steele-county-north-dakota.html">Steele County, North Dakota</a></td>
+            <td class="num gap-neg">-71.5%</td>
+            <td class="num">$457,932</td>
+            <td class="num">$130,700</td>
+            <td class="num">$98,973</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/steele-county-north-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/steele-county-north-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="31061">
+            <td>43</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/franklin-county-nebraska.html">Franklin County, Nebraska</a></td>
+            <td class="num gap-neg">-71.3%</td>
+            <td class="num">$333,378</td>
+            <td class="num">$95,600</td>
+            <td class="num">$72,053</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/franklin-county-nebraska.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/franklin-county-nebraska.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="38041">
+            <td>44</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/hettinger-county-north-dakota.html">Hettinger County, North Dakota</a></td>
+            <td class="num gap-neg">-71.3%</td>
+            <td class="num">$408,050</td>
+            <td class="num">$117,300</td>
+            <td class="num">$88,192</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/hettinger-county-north-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/hettinger-county-north-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="13003">
+            <td>45</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/atkinson-county-georgia.html">Atkinson County, Georgia</a></td>
+            <td class="num gap-neg">-71.2%</td>
+            <td class="num">$274,275</td>
+            <td class="num">$79,000</td>
+            <td class="num">$59,279</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/atkinson-county-georgia.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/atkinson-county-georgia.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46021">
+            <td>46</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/campbell-county-south-dakota.html">Campbell County, South Dakota</a></td>
+            <td class="num gap-neg">-71.2%</td>
+            <td class="num">$402,739</td>
+            <td class="num">$115,900</td>
+            <td class="num">$87,044</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/campbell-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/campbell-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="20165">
+            <td>47</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/rush-county-kansas.html">Rush County, Kansas</a></td>
+            <td class="num gap-neg">-71.1%</td>
+            <td class="num">$288,826</td>
+            <td class="num">$83,600</td>
+            <td class="num">$62,424</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/rush-county-kansas.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/rush-county-kansas.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46089">
+            <td>48</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mcpherson-county-south-dakota.html">McPherson County, South Dakota</a></td>
+            <td class="num gap-neg">-71.1%</td>
+            <td class="num">$295,965</td>
+            <td class="num">$85,600</td>
+            <td class="num">$63,967</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mcpherson-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mcpherson-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="46102">
+            <td>49</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/oglala-lakota-county-south-dakota.html">Oglala Lakota County, South Dakota</a></td>
+            <td class="num gap-neg">-70.9%</td>
+            <td class="num">$181,978</td>
+            <td class="num">$52,900</td>
+            <td class="num">$39,331</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/oglala-lakota-county-south-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/oglala-lakota-county-south-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="38045">
+            <td>50</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/lamoure-county-north-dakota.html">LaMoure County, North Dakota</a></td>
+            <td class="num gap-neg">-70.7%</td>
+            <td class="num">$399,847</td>
+            <td class="num">$117,200</td>
+            <td class="num">$86,419</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/lamoure-county-north-dakota.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/lamoure-county-north-dakota.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Least affordable -->
+    <div class="content-section">
+      <h2>🚫 Top 50 Least Affordable Counties for Newcomers</h2>
+      <p>The median home here costs the most <em>above</em> newcomer buying power — movers who insist on buying face the largest stretch.</p>
+      <table class="report-table" id="tbl-least">
+        <thead>
+          <tr><th>#</th><th>County</th><th class="num">Gap</th><th class="num">Buying Power</th><th class="num">Median Price</th><th class="num">Mover Income</th><th>Verdict</th><th>Explore</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr data-fips="36005">
+            <td>1</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/bronx-county-new-york.html">Bronx County, New York</a></td>
+            <td class="num gap-pos">+137.0%</td>
+            <td class="num">$223,389</td>
+            <td class="num">$529,500</td>
+            <td class="num">$48,281</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/bronx-county-new-york.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/bronx-county-new-york.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="36081">
+            <td>2</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/queens-county-new-york.html">Queens County, New York</a></td>
+            <td class="num gap-pos">+135.4%</td>
+            <td class="num">$307,430</td>
+            <td class="num">$723,800</td>
+            <td class="num">$66,445</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/queens-county-new-york.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/queens-county-new-york.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="36047">
+            <td>3</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/kings-county-new-york.html">Kings County, New York</a></td>
+            <td class="num gap-pos">+125.1%</td>
+            <td class="num">$402,068</td>
+            <td class="num">$905,000</td>
+            <td class="num">$86,899</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/kings-county-new-york.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/kings-county-new-york.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="15007">
+            <td>4</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/kauai-county-hawaii.html">Kauai County, Hawaii</a></td>
+            <td class="num gap-pos">+119.7%</td>
+            <td class="num">$397,413</td>
+            <td class="num">$873,200</td>
+            <td class="num">$85,893</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/kauai-county-hawaii.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/kauai-county-hawaii.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="15009">
+            <td>5</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/maui-county-hawaii.html">Maui County, Hawaii</a></td>
+            <td class="num gap-pos">+118.8%</td>
+            <td class="num">$413,455</td>
+            <td class="num">$904,700</td>
+            <td class="num">$89,360</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/maui-county-hawaii.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/maui-county-hawaii.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="15003">
+            <td>6</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/honolulu-county-hawaii.html">Honolulu County, Hawaii</a></td>
+            <td class="num gap-pos">+118.8%</td>
+            <td class="num">$410,174</td>
+            <td class="num">$897,500</td>
+            <td class="num">$88,651</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/honolulu-county-hawaii.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/honolulu-county-hawaii.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06069">
+            <td>7</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/san-benito-county-california.html">San Benito County, California</a></td>
+            <td class="num gap-pos">+83.8%</td>
+            <td class="num">$431,638</td>
+            <td class="num">$793,400</td>
+            <td class="num">$93,290</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/san-benito-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/san-benito-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06053">
+            <td>8</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/monterey-county-california.html">Monterey County, California</a></td>
+            <td class="num gap-pos">+77.4%</td>
+            <td class="num">$440,364</td>
+            <td class="num">$781,000</td>
+            <td class="num">$95,176</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/monterey-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/monterey-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="25007">
+            <td>9</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/dukes-county-massachusetts.html">Dukes County, Massachusetts</a></td>
+            <td class="num gap-pos">+77.2%</td>
+            <td class="num">$657,951</td>
+            <td class="num">$1,165,800</td>
+            <td class="num">$142,203</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/dukes-county-massachusetts.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/dukes-county-massachusetts.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="36085">
+            <td>10</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/richmond-county-new-york.html">Richmond County, New York</a></td>
+            <td class="num gap-pos">+70.2%</td>
+            <td class="num">$396,826</td>
+            <td class="num">$675,500</td>
+            <td class="num">$85,766</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/richmond-county-new-york.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/richmond-county-new-york.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="18013">
+            <td>11</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/brown-county-indiana.html">Brown County, Indiana</a></td>
+            <td class="num gap-pos">+69.9%</td>
+            <td class="num">$158,395</td>
+            <td class="num">$269,100</td>
+            <td class="num">$34,234</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/brown-county-indiana.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/brown-county-indiana.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06037">
+            <td>12</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/los-angeles-county-california.html">Los Angeles County, California</a></td>
+            <td class="num gap-pos">+65.8%</td>
+            <td class="num">$503,123</td>
+            <td class="num">$834,200</td>
+            <td class="num">$108,740</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/los-angeles-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/los-angeles-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06087">
+            <td>13</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/santa-cruz-county-california.html">Santa Cruz County, California</a></td>
+            <td class="num gap-pos">+60.4%</td>
+            <td class="num">$640,420</td>
+            <td class="num">$1,027,500</td>
+            <td class="num">$138,414</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/santa-cruz-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/santa-cruz-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06073">
+            <td>14</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/san-diego-county-california.html">San Diego County, California</a></td>
+            <td class="num gap-pos">+60.2%</td>
+            <td class="num">$533,355</td>
+            <td class="num">$854,700</td>
+            <td class="num">$115,274</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/san-diego-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/san-diego-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06079">
+            <td>15</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/san-luis-obispo-county-california.html">San Luis Obispo County, California</a></td>
+            <td class="num gap-pos">+59.1%</td>
+            <td class="num">$518,202</td>
+            <td class="num">$824,700</td>
+            <td class="num">$111,999</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/san-luis-obispo-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/san-luis-obispo-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06059">
+            <td>16</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/orange-county-california.html">Orange County, California</a></td>
+            <td class="num gap-pos">+58.9%</td>
+            <td class="num">$605,866</td>
+            <td class="num">$962,600</td>
+            <td class="num">$130,946</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/orange-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/orange-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06071">
+            <td>17</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/san-bernardino-county-california.html">San Bernardino County, California</a></td>
+            <td class="num gap-pos">+57.9%</td>
+            <td class="num">$319,766</td>
+            <td class="num">$505,000</td>
+            <td class="num">$69,111</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/san-bernardino-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/san-bernardino-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06065">
+            <td>18</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/riverside-county-california.html">Riverside County, California</a></td>
+            <td class="num gap-pos">+57.6%</td>
+            <td class="num">$353,690</td>
+            <td class="num">$557,300</td>
+            <td class="num">$76,443</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/riverside-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/riverside-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="25019">
+            <td>19</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/nantucket-county-massachusetts.html">Nantucket County, Massachusetts</a></td>
+            <td class="num gap-pos">+56.0%</td>
+            <td class="num">$1,021,773</td>
+            <td class="num">$1,593,800</td>
+            <td class="num">$220,836</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/nantucket-county-massachusetts.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/nantucket-county-massachusetts.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06111">
+            <td>20</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/ventura-county-california.html">Ventura County, California</a></td>
+            <td class="num gap-pos">+53.5%</td>
+            <td class="num">$535,839</td>
+            <td class="num">$822,700</td>
+            <td class="num">$115,811</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/ventura-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/ventura-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06045">
+            <td>21</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mendocino-county-california.html">Mendocino County, California</a></td>
+            <td class="num gap-pos">+53.2%</td>
+            <td class="num">$334,391</td>
+            <td class="num">$512,200</td>
+            <td class="num">$72,272</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mendocino-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mendocino-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06095">
+            <td>22</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/solano-county-california.html">Solano County, California</a></td>
+            <td class="num gap-pos">+52.3%</td>
+            <td class="num">$405,506</td>
+            <td class="num">$617,700</td>
+            <td class="num">$87,642</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/solano-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/solano-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06051">
+            <td>23</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/mono-county-california.html">Mono County, California</a></td>
+            <td class="num gap-pos">+51.7%</td>
+            <td class="num">$421,626</td>
+            <td class="num">$639,400</td>
+            <td class="num">$91,126</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/mono-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/mono-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06097">
+            <td>24</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/sonoma-county-california.html">Sonoma County, California</a></td>
+            <td class="num gap-pos">+50.0%</td>
+            <td class="num">$543,825</td>
+            <td class="num">$815,500</td>
+            <td class="num">$117,537</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/sonoma-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/sonoma-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="15001">
+            <td>25</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/hawaii-county-hawaii.html">Hawaii County, Hawaii</a></td>
+            <td class="num gap-pos">+49.4%</td>
+            <td class="num">$347,485</td>
+            <td class="num">$519,300</td>
+            <td class="num">$75,102</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/hawaii-county-hawaii.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/hawaii-county-hawaii.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06001">
+            <td>26</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/alameda-county-california.html">Alameda County, California</a></td>
+            <td class="num gap-pos">+47.8%</td>
+            <td class="num">$737,680</td>
+            <td class="num">$1,090,100</td>
+            <td class="num">$159,435</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/alameda-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/alameda-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06115">
+            <td>27</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/yuba-county-california.html">Yuba County, California</a></td>
+            <td class="num gap-pos">+46.5%</td>
+            <td class="num">$281,516</td>
+            <td class="num">$412,300</td>
+            <td class="num">$60,844</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/yuba-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/yuba-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="16065">
+            <td>28</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/madison-county-idaho.html">Madison County, Idaho</a></td>
+            <td class="num gap-pos">+44.0%</td>
+            <td class="num">$288,090</td>
+            <td class="num">$414,800</td>
+            <td class="num">$62,265</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/madison-county-idaho.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/madison-county-idaho.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="08065">
+            <td>29</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/lake-county-colorado.html">Lake County, Colorado</a></td>
+            <td class="num gap-pos">+41.9%</td>
+            <td class="num">$328,385</td>
+            <td class="num">$466,100</td>
+            <td class="num">$70,974</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/lake-county-colorado.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/lake-county-colorado.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06077">
+            <td>30</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/san-joaquin-county-california.html">San Joaquin County, California</a></td>
+            <td class="num gap-pos">+41.9%</td>
+            <td class="num">$374,011</td>
+            <td class="num">$530,700</td>
+            <td class="num">$80,835</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/san-joaquin-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/san-joaquin-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06047">
+            <td>31</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/merced-county-california.html">Merced County, California</a></td>
+            <td class="num gap-pos">+41.8%</td>
+            <td class="num">$276,347</td>
+            <td class="num">$391,800</td>
+            <td class="num">$59,727</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/merced-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/merced-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06083">
+            <td>32</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/santa-barbara-county-california.html">Santa Barbara County, California</a></td>
+            <td class="num gap-pos">+41.5%</td>
+            <td class="num">$558,631</td>
+            <td class="num">$790,700</td>
+            <td class="num">$120,737</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/santa-barbara-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/santa-barbara-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="41027">
+            <td>33</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/hood-river-county-oregon.html">Hood River County, Oregon</a></td>
+            <td class="num gap-pos">+40.7%</td>
+            <td class="num">$469,111</td>
+            <td class="num">$660,000</td>
+            <td class="num">$101,389</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/hood-river-county-oregon.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/hood-river-county-oregon.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="53055">
+            <td>34</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/san-juan-county-washington.html">San Juan County, Washington</a></td>
+            <td class="num gap-pos">+39.9%</td>
+            <td class="num">$571,410</td>
+            <td class="num">$799,200</td>
+            <td class="num">$123,499</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/san-juan-county-washington.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/san-juan-county-washington.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="08015">
+            <td>35</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/chaffee-county-colorado.html">Chaffee County, Colorado</a></td>
+            <td class="num gap-pos">+38.4%</td>
+            <td class="num">$480,895</td>
+            <td class="num">$665,700</td>
+            <td class="num">$103,936</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/chaffee-county-colorado.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/chaffee-county-colorado.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="02230">
+            <td>36</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/skagway-municipality-alaska.html">Skagway Municipality, Alaska</a></td>
+            <td class="num gap-pos">+37.8%</td>
+            <td class="num">$316,050</td>
+            <td class="num">$435,400</td>
+            <td class="num">$68,308</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/skagway-municipality-alaska.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/skagway-municipality-alaska.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="08117">
+            <td>37</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/summit-county-colorado.html">Summit County, Colorado</a></td>
+            <td class="num gap-pos">+36.6%</td>
+            <td class="num">$688,233</td>
+            <td class="num">$939,900</td>
+            <td class="num">$148,748</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/summit-county-colorado.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/summit-county-colorado.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="08001">
+            <td>38</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/adams-county-colorado.html">Adams County, Colorado</a></td>
+            <td class="num gap-pos">+36.0%</td>
+            <td class="num">$355,989</td>
+            <td class="num">$484,200</td>
+            <td class="num">$76,940</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/adams-county-colorado.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/adams-county-colorado.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06023">
+            <td>39</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/humboldt-county-california.html">Humboldt County, California</a></td>
+            <td class="num gap-pos">+35.1%</td>
+            <td class="num">$330,671</td>
+            <td class="num">$446,900</td>
+            <td class="num">$71,468</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/humboldt-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/humboldt-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="16037">
+            <td>40</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/custer-county-idaho.html">Custer County, Idaho</a></td>
+            <td class="num gap-pos">+35.0%</td>
+            <td class="num">$282,737</td>
+            <td class="num">$381,700</td>
+            <td class="num">$61,108</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/custer-county-idaho.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/custer-county-idaho.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06055">
+            <td>41</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/napa-county-california.html">Napa County, California</a></td>
+            <td class="num gap-pos">+34.6%</td>
+            <td class="num">$645,875</td>
+            <td class="num">$869,500</td>
+            <td class="num">$139,593</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/napa-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/napa-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="51685">
+            <td>42</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/manassas-park-city-virginia.html">Manassas Park city, Virginia</a></td>
+            <td class="num gap-pos">+34.3%</td>
+            <td class="num">$294,721</td>
+            <td class="num">$395,900</td>
+            <td class="num">$63,698</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/manassas-park-city-virginia.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/manassas-park-city-virginia.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="35055">
+            <td>43</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/taos-county-new-mexico.html">Taos County, New Mexico</a></td>
+            <td class="num gap-pos">+34.0%</td>
+            <td class="num">$285,712</td>
+            <td class="num">$382,800</td>
+            <td class="num">$61,751</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/taos-county-new-mexico.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/taos-county-new-mexico.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="12097">
+            <td>44</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/osceola-county-florida.html">Osceola County, Florida</a></td>
+            <td class="num gap-pos">+33.9%</td>
+            <td class="num">$263,809</td>
+            <td class="num">$353,300</td>
+            <td class="num">$57,017</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/osceola-county-florida.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/osceola-county-florida.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06067">
+            <td>45</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/sacramento-county-california.html">Sacramento County, California</a></td>
+            <td class="num gap-pos">+33.8%</td>
+            <td class="num">$399,310</td>
+            <td class="num">$534,200</td>
+            <td class="num">$86,303</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/sacramento-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/sacramento-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="51683">
+            <td>46</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/manassas-city-virginia.html">Manassas city, Virginia</a></td>
+            <td class="num gap-pos">+33.6%</td>
+            <td class="num">$336,788</td>
+            <td class="num">$449,900</td>
+            <td class="num">$72,790</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/manassas-city-virginia.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/manassas-city-virginia.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06099">
+            <td>47</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/stanislaus-county-california.html">Stanislaus County, California</a></td>
+            <td class="num gap-pos">+33.1%</td>
+            <td class="num">$338,208</td>
+            <td class="num">$450,100</td>
+            <td class="num">$73,097</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/stanislaus-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/stanislaus-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06113">
+            <td>48</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/yolo-county-california.html">Yolo County, California</a></td>
+            <td class="num gap-pos">+32.3%</td>
+            <td class="num">$469,333</td>
+            <td class="num">$620,700</td>
+            <td class="num">$101,437</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/yolo-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/yolo-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="41031">
+            <td>49</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/jefferson-county-oregon.html">Jefferson County, Oregon</a></td>
+            <td class="num gap-pos">+32.1%</td>
+            <td class="num">$283,255</td>
+            <td class="num">$374,200</td>
+            <td class="num">$61,220</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/jefferson-county-oregon.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/jefferson-county-oregon.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+          <tr data-fips="06039">
+            <td>50</td>
+            <td><a class="county-link" href="https://housing.dataindp.com/counties/madera-county-california.html">Madera County, California</a></td>
+            <td class="num gap-pos">+31.7%</td>
+            <td class="num">$298,663</td>
+            <td class="num">$393,200</td>
+            <td class="num">$64,550</td>
+            <td><span class="badge badge-stretched">Stretched</span></td>
+            <td class="explore"><a href="https://housing.dataindp.com/counties/madera-county-california.html" target="_blank" rel="noopener">Housing ↗</a> · <a href="https://mortgage.dataindp.com/counties/madera-county-california.html" target="_blank" rel="noopener">Mortgage ↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- By state -->
+    <div class="content-section">
+      <h2>🗺️ State-by-State Median Gap</h2>
+      <p>Median Newcomer Affordability Gap across all measured counties in each state.</p>
+      <table class="report-table" id="tbl-states">
+        <thead>
+          <tr><th>State</th><th class="num">Counties</th><th class="num">Median Gap</th><th>Verdict at the Median</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>Alabama</td>
+            <td class="num">67</td>
+            <td class="num gap-neg">-45.9%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Alaska</td>
+            <td class="num">30</td>
+            <td class="num gap-neg">-24.4%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Arizona</td>
+            <td class="num">15</td>
+            <td class="num gap-neg">-14.2%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Arkansas</td>
+            <td class="num">75</td>
+            <td class="num gap-neg">-49.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>California</td>
+            <td class="num">56</td>
+            <td class="num gap-pos">+23.1%</td>
+            <td><span class="badge badge-slight_stretch">Slight Stretch</span></td>
+          </tr>
+          
+          <tr>
+            <td>Colorado</td>
+            <td class="num">64</td>
+            <td class="num gap-neg">-2.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Connecticut</td>
+            <td class="num">9</td>
+            <td class="num gap-neg">-22.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Delaware</td>
+            <td class="num">3</td>
+            <td class="num gap-neg">-12.7%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>District of Columbia</td>
+            <td class="num">1</td>
+            <td class="num gap-pos">+12.1%</td>
+            <td><span class="badge badge-slight_stretch">Slight Stretch</span></td>
+          </tr>
+          
+          <tr>
+            <td>Florida</td>
+            <td class="num">67</td>
+            <td class="num gap-neg">-27.0%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Georgia</td>
+            <td class="num">159</td>
+            <td class="num gap-neg">-37.5%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Hawaii</td>
+            <td class="num">4</td>
+            <td class="num gap-pos">+118.8%</td>
+            <td><span class="badge badge-priced_out">Priced Out</span></td>
+          </tr>
+          
+          <tr>
+            <td>Idaho</td>
+            <td class="num">44</td>
+            <td class="num gap-neg">-3.5%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Illinois</td>
+            <td class="num">102</td>
+            <td class="num gap-neg">-58.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Indiana</td>
+            <td class="num">92</td>
+            <td class="num gap-neg">-42.8%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Iowa</td>
+            <td class="num">99</td>
+            <td class="num gap-neg">-52.4%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Kansas</td>
+            <td class="num">105</td>
+            <td class="num gap-neg">-59.7%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Kentucky</td>
+            <td class="num">120</td>
+            <td class="num gap-neg">-42.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Louisiana</td>
+            <td class="num">64</td>
+            <td class="num gap-neg">-44.8%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Maine</td>
+            <td class="num">16</td>
+            <td class="num gap-neg">-22.3%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Maryland</td>
+            <td class="num">24</td>
+            <td class="num gap-neg">-15.7%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Massachusetts</td>
+            <td class="num">14</td>
+            <td class="num gap-neg">-8.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Michigan</td>
+            <td class="num">83</td>
+            <td class="num gap-neg">-41.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Minnesota</td>
+            <td class="num">87</td>
+            <td class="num gap-neg">-35.2%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Mississippi</td>
+            <td class="num">82</td>
+            <td class="num gap-neg">-49.5%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Missouri</td>
+            <td class="num">115</td>
+            <td class="num gap-neg">-38.3%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Montana</td>
+            <td class="num">56</td>
+            <td class="num gap-neg">-21.2%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Nebraska</td>
+            <td class="num">93</td>
+            <td class="num gap-neg">-48.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Nevada</td>
+            <td class="num">17</td>
+            <td class="num gap-neg">-19.5%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>New Hampshire</td>
+            <td class="num">10</td>
+            <td class="num gap-neg">-27.0%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>New Jersey</td>
+            <td class="num">21</td>
+            <td class="num gap-neg">-18.3%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>New Mexico</td>
+            <td class="num">33</td>
+            <td class="num gap-neg">-32.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>New York</td>
+            <td class="num">62</td>
+            <td class="num gap-neg">-43.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>North Carolina</td>
+            <td class="num">100</td>
+            <td class="num gap-neg">-30.7%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>North Dakota</td>
+            <td class="num">53</td>
+            <td class="num gap-neg">-58.0%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Ohio</td>
+            <td class="num">88</td>
+            <td class="num gap-neg">-41.7%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Oklahoma</td>
+            <td class="num">77</td>
+            <td class="num gap-neg">-45.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Oregon</td>
+            <td class="num">36</td>
+            <td class="num gap-pos">+11.4%</td>
+            <td><span class="badge badge-slight_stretch">Slight Stretch</span></td>
+          </tr>
+          
+          <tr>
+            <td>Pennsylvania</td>
+            <td class="num">67</td>
+            <td class="num gap-neg">-41.0%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Rhode Island</td>
+            <td class="num">5</td>
+            <td class="num gap-neg">-13.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>South Carolina</td>
+            <td class="num">46</td>
+            <td class="num gap-neg">-37.9%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>South Dakota</td>
+            <td class="num">66</td>
+            <td class="num gap-neg">-52.7%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Tennessee</td>
+            <td class="num">95</td>
+            <td class="num gap-neg">-32.8%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Texas</td>
+            <td class="num">247</td>
+            <td class="num gap-neg">-45.9%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Utah</td>
+            <td class="num">29</td>
+            <td class="num gap-pos">+0.1%</td>
+            <td><span class="badge badge-slight_stretch">Slight Stretch</span></td>
+          </tr>
+          
+          <tr>
+            <td>Vermont</td>
+            <td class="num">14</td>
+            <td class="num gap-neg">-22.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Virginia</td>
+            <td class="num">133</td>
+            <td class="num gap-neg">-23.6%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Washington</td>
+            <td class="num">39</td>
+            <td class="num gap-pos">+4.5%</td>
+            <td><span class="badge badge-slight_stretch">Slight Stretch</span></td>
+          </tr>
+          
+          <tr>
+            <td>West Virginia</td>
+            <td class="num">55</td>
+            <td class="num gap-neg">-50.1%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Wisconsin</td>
+            <td class="num">72</td>
+            <td class="num gap-neg">-36.0%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+          <tr>
+            <td>Wyoming</td>
+            <td class="num">23</td>
+            <td class="num gap-neg">-25.8%</td>
+            <td><span class="badge badge-affordable">Affordable</span></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Methodology -->
+    <div class="content-section">
+      <h2>📐 Methodology</h2>
+      <h3>Definition</h3>
+      <p>
+        For each county we take the average income of households that <em>moved into</em> the county
+        (IRS Statistics of Income county-to-county migration, inflow filers' AGI). We convert that income into
+        <strong>buying power</strong>: 30% of gross income is the housing budget, amortized over a 30-year loan at the
+        current FRED 30-Year Fixed rate, assuming 20% down. The gap is
+        <code>(median home price − buying power) ÷ buying power × 100</code>.
+      </p>
+      <h3>Verdict thresholds</h3>
+      <table class="report-table">
+        <thead><tr><th>Gap</th><th>Verdict</th><th>Reading</th></tr></thead>
+        <tbody>
+          <tr><td class="num">≤ 0%</td><td><span class="badge badge-affordable">Affordable</span></td><td>Movers can finance the median home with room to spare</td></tr>
+          <tr><td class="num">0–25%</td><td><span class="badge badge-slight_stretch">Slight Stretch</span></td><td>A modest stretch above newcomer buying power</td></tr>
+          <tr><td class="num">25–60%</td><td><span class="badge badge-stretched">Stretched</span></td><td>A serious stretch — larger down payment or lower price point needed</td></tr>
+          <tr><td class="num">&gt; 60%</td><td><span class="badge badge-priced_out">Priced Out</span></td><td>The median home is far beyond typical mover financing</td></tr>
+        </tbody>
+      </table>
+      <h3>Sources &amp; limitations</h3>
+      <p>
+        <strong>Sources:</strong> IRS Statistics of Income (Migration Data, 2021-2022); American Community Survey
+        5-Year Estimates (median home value); FRED, Federal Reserve Bank of St. Louis (30-Year Fixed Rate Mortgage Average,
+        2026-12-17). County pages with full data:
+        <a href="https://housing.dataindp.com/" target="_blank" rel="noopener">housing.dataindp.com</a> ·
+        <a href="https://mortgage.dataindp.com/" target="_blank" rel="noopener">mortgage.dataindp.com</a>.
+      </p>
+      <p>
+        <strong>Limitations:</strong> Mover income is the <em>average</em> AGI of incoming filers — high earners can pull it up,
+        and households appear only if they filed a tax return with a known destination. Buying power covers
+        principal &amp; interest only (property tax, insurance, and PMI not included). County median price is a stock measure
+        of all homes, while the gap compares it to a flow measure of who is arriving. This is one lens on affordability,
+        not the only one. Full methodology: <a href="/methodology.html">Methodology page</a>.
+      </p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Newcomer Affordability Gap Report</strong> — maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; <span class="currentYear">2026</span> Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/">Home</a> | <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+      <p style="font-size:0.8em; color:#aaa; margin-top:15px;">
+        Migration data: IRS Statistics of Income.<br>
+        Price index data: Uses FHFA Data (not endorsed by FHFA).<br>
+        Mortgage rates: FRED, Federal Reserve Bank of St. Louis.
+      </p>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
