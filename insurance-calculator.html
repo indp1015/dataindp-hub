@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Insurance Cost Explorer — County Premiums and Climate Risk | Data in DP</title>
+  <meta name="description" content="Free home insurance cost explorer for 3,100+ U.S. counties. See the average annual premium, the monthly equivalent, the FEMA National Risk Index score, and how the county compares to its state average.">
+
+  <link rel="canonical" href="https://dataindp.com/insurance-calculator.html">
+  <meta property="og:title" content="Home Insurance Cost Explorer — Data in DP">
+  <meta property="og:description" content="County-level insurance premiums, FEMA climate risk scores, and state comparisons for 3,100+ U.S. counties.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dataindp.com/insurance-calculator.html">
+
+  <!-- AdSense & Analytics (hub-wide) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Home Insurance Cost Explorer",
+    "url": "https://dataindp.com/insurance-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Explore average homeowners insurance premiums, monthly equivalents, and FEMA National Risk Index scores for 3,100+ U.S. counties.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Data in DP", "url": "https://dataindp.com/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calc-asof { display: inline-block; font-size: 0.85em; color: #666; background: #f0f4f8; padding: 6px 10px; border-radius: 6px; margin-top: 10px; }
+    .search-container input[type="text"] { width: 100%; padding: 12px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .search-container input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-results-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 18px; }
+    .calc-results-box h3 { color: var(--primary); margin: 0 0 12px; font-size: 1.1em; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    .calc-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #e3e8ee; }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row .lab { color: #555; }
+    .calc-row .val { color: var(--primary); font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .risk-bar-track { background: #e5edf4; border-radius: 8px; height: 16px; overflow: hidden; margin: 10px 0 4px; }
+    .risk-bar-fill { height: 100%; background: var(--accent); border-radius: 8px 0 0 8px; width: 0; transition: width 0.3s; }
+    .risk-scale { display: flex; justify-content: space-between; font-size: 0.78em; color: #999; }
+    .calc-verdict { background: #f0f4f8; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin-top: 14px; font-size: 0.97em; }
+    .calc-error { color: #b34700; background: #fdf3e7; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+    .calc-loading { color: #999; font-style: italic; font-size: 0.9em; margin: 8px 0 0; }
+    .calc-cta { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .calc-cta:hover { background: #16405f; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Home Insurance Cost Explorer</h1>
+      <p class="subtitle">Search any of <strong>3,100+ U.S. counties</strong> to see the <strong>average annual premium</strong>, the <strong>FEMA climate risk score</strong>, and how the county stacks up against its state average.</p>
+      <span class="calc-asof" id="dataAsOf">Loading data&hellip;</span>
+    </header>
+
+    <div class="content-section">
+      <div class="search-container">
+        <input type="text" id="countySearch" placeholder="Search for a county (e.g., York, Los Angeles)..." autocomplete="off">
+        <ul id="countyResults" class="search-results"></ul>
+      </div>
+      <p class="calc-loading" id="loadingNote">Loading county data&hellip;</p>
+
+      <div class="calc-results-box">
+        <h3 id="resultTitle">County snapshot</h3>
+        <div class="calc-row">
+          <span class="lab">Average annual premium</span>
+          <span class="val" id="outAnnual">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Monthly equivalent</span>
+          <span class="val" id="outMonthly">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">FEMA National Risk Index score</span>
+          <span class="val" id="outRisk">&ndash;</span>
+        </div>
+        <div class="risk-bar-track"><div class="risk-bar-fill" id="riskBar"></div></div>
+        <div class="risk-scale"><span>0 &mdash; low</span><span>50</span><span>100 &mdash; high</span></div>
+        <div class="calc-verdict" id="verdictBox" style="display:none;"></div>
+      </div>
+
+      <noscript>
+        <p>This interactive explorer requires JavaScript. You can still browse composite insurance
+        risk scores, county premiums, and climate hazard data for every U.S. county on the
+        <a href="https://insurance.dataindp.com">Insurance &amp; Climate Risk platform</a>.</p>
+      </noscript>
+    </div>
+
+    <div class="content-section">
+      <h2>How to read these numbers</h2>
+      <p>The <strong>average annual premium</strong> is a county-level estimate for a typical
+      single-family home. Premiums vary widely within a county by age of home, construction,
+      distance to the coast or wildland, and claim history — so treat the average as a starting
+      point for budgeting, not a quote.</p>
+      <p>The <strong>FEMA National Risk Index</strong> score (0&ndash;100) summarizes expected annual
+      losses from natural hazards — hurricane, wildfire, flood, tornado, and more — combined with
+      social vulnerability and community resilience. Higher scores mean a larger share of the
+      county's housing stock is exposed to costly events, which insurers price into premiums.</p>
+      <p>The <strong>state comparison</strong> line compares the county's premium with the average
+      premium across all counties in the same state in our dataset. A county can be expensive
+      for its state (coastal counties) yet still sit in a cheaper state overall.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Where the data comes from</h2>
+      <p>County premiums are FEMA-based estimates and the risk score is the FEMA National Risk
+      Index — the same datasets that power the
+      <a href="https://insurance.dataindp.com">Insurance &amp; Climate Risk platform</a>, which adds
+      composite risk scores, hazard-by-hazard breakdowns, and affordability context for every
+      county. For formulas and caveats, see the <a href="/methodology.html">methodology page</a>.</p>
+      <p style="margin-top:18px;"><a class="calc-cta" href="https://insurance.dataindp.com/">See full county-by-county data &rarr;</a></p>
+      <p>This tool is for education and research. It is not insurance advice.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Data Analysis &amp; Editorial Team:</strong> This page is maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/calculators.html">Calculators</a> | <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var INSURANCE_URL = 'https://insurance.dataindp.com/data/dashboard_insurance.json';
+
+    var counties = {};        // fips -> county record
+    var stateAvgPremium = {}; // state suffix (e.g. "AL") -> average premium
+
+    function $(id) { return document.getElementById(id); }
+
+    function money(v) {
+      if (!isFinite(v)) return '–';
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtDate(iso) {
+      try {
+        var datePart = String(iso).split('T')[0];
+        var d = new Date(datePart + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (e) { return ''; }
+    }
+
+    // Names are formatted like "Autauga County, AL" — the text after the last comma is the state.
+    function stateOf(name) {
+      var i = String(name).lastIndexOf(',');
+      return i === -1 ? '' : String(name).slice(i + 1).trim();
+    }
+
+    function computeStateAverages() {
+      var sums = {};   // state -> { total, n }
+      Object.keys(counties).forEach(function (key) {
+        var c = counties[key];
+        if (c.premium == null || !isFinite(c.premium)) return;
+        var st = stateOf(c.name);
+        if (!st) return;
+        if (!sums[st]) sums[st] = { total: 0, n: 0 };
+        sums[st].total += c.premium;
+        sums[st].n += 1;
+      });
+      Object.keys(sums).forEach(function (st) {
+        if (sums[st].n > 0) stateAvgPremium[st] = sums[st].total / sums[st].n;
+      });
+    }
+
+    function setupSearch(inputId, listId, onSelect) {
+      var input = $(inputId);
+      var list = $(listId);
+      var sorted = Object.keys(counties).sort(function (a, b) {
+        return counties[a].name.localeCompare(counties[b].name);
+      });
+
+      function renderOptions(query) {
+        var q = (query || '').toLowerCase();
+        var filtered = sorted.filter(function (key) {
+          return counties[key].name.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 100);
+        list.innerHTML = filtered.length === 0
+          ? '<li style="color:#999;cursor:default;">No counties found</li>'
+          : filtered.map(function (key) {
+              return '<li data-fips="' + key + '">' + counties[key].name + '</li>';
+            }).join('');
+        list.style.display = 'block';
+      }
+
+      input.addEventListener('focus', function () { renderOptions(input.value); });
+      input.addEventListener('input', function () { renderOptions(input.value); });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.search-container')) list.style.display = 'none';
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (li && li.dataset.fips) {
+          input.value = counties[li.dataset.fips].name;
+          list.style.display = 'none';
+          onSelect(li.dataset.fips);
+        }
+      });
+    }
+
+    function riskLabel(score) {
+      if (score < 25) return 'low';
+      if (score < 50) return 'moderate';
+      if (score < 75) return 'elevated';
+      return 'high';
+    }
+
+    function render(fips) {
+      var c = counties[fips];
+      if (!c) return;
+
+      $('resultTitle').textContent = 'County snapshot — ' + c.name;
+      $('outAnnual').textContent = c.premium != null ? money(c.premium) : 'N/A';
+      $('outMonthly').textContent = c.premium != null ? money(c.premium / 12) : 'N/A';
+
+      var risk = parseFloat(c.fema_risk);
+      if (isFinite(risk)) {
+        $('outRisk').textContent = risk.toFixed(1) + ' / 100 (' + riskLabel(risk) + ')';
+        $('riskBar').style.width = Math.max(0, Math.min(100, risk)) + '%';
+      } else {
+        $('outRisk').textContent = 'N/A';
+        $('riskBar').style.width = '0%';
+      }
+
+      var parts = [];
+      var st = stateOf(c.name);
+      var stateAvg = stateAvgPremium[st];
+      if (c.premium != null && isFinite(stateAvg) && stateAvg > 0) {
+        var diffPct = (c.premium - stateAvg) / stateAvg * 100;
+        var rel;
+        if (Math.abs(diffPct) < 5) {
+          rel = 'roughly in line with';
+        } else if (Math.abs(diffPct) < 15) {
+          rel = (diffPct > 0 ? 'modestly above' : 'modestly below');
+        } else {
+          rel = (diffPct > 0 ? 'well above' : 'well below');
+        }
+        parts.push('Premiums in ' + c.name + ' run ' + rel + ' the ' + st +
+          ' state average of about ' + money(stateAvg) + ' per year' +
+          (Math.abs(diffPct) >= 5 ? ' (' + (diffPct > 0 ? '+' : '') + Math.round(diffPct) + '%)' : '') + '.');
+      }
+      if (isFinite(risk)) {
+        parts.push('The FEMA National Risk Index rates county-wide hazard risk ' + risk.toFixed(0) +
+          '/100 (' + riskLabel(risk) + ')' +
+          (risk >= 50 ? ', which helps explain why insurers price this county the way they do.' : '.'));
+      }
+      if (parts.length) {
+        $('verdictBox').textContent = parts.join(' ');
+        $('verdictBox').style.display = 'block';
+      } else {
+        $('verdictBox').style.display = 'none';
+      }
+    }
+
+    function showDataError() {
+      $('loadingNote').textContent = 'Data is currently unavailable. Please try again later.';
+      $('dataAsOf').textContent = 'Data is currently unavailable';
+      $('loadingNote').className = 'calc-error';
+    }
+
+    fetch(INSURANCE_URL)
+      .then(function (r) { if (!r.ok) throw new Error('insurance'); return r.json(); })
+      .then(function (json) {
+        counties = json.counties || {};
+        computeStateAverages();
+
+        var meta = json.metadata || {};
+        var asOf = fmtDate(meta.generated_at);
+        if (asOf) $('dataAsOf').textContent = 'Data as of ' + asOf + ' · Source: insurance.dataindp.com';
+        else $('dataAsOf').textContent = 'Source: insurance.dataindp.com';
+
+        $('loadingNote').style.display = 'none';
+        setupSearch('countySearch', 'countyResults', render);
+      })
+      .catch(function (err) {
+        console.error('Data load failed:', err);
+        showDataError();
+      });
+  })();
+  </script>
+</body>
+</html>

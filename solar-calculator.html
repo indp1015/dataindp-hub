@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Savings Calculator — Payback Period and 25-Year ROI by County | Data in DP</title>
+  <meta name="description" content="Free solar savings calculator for 3,100+ U.S. counties. See the payback period, 25-year ROI, and annual savings for a 4–10 kW rooftop system, based on local electricity rates and NREL sunlight data.">
+
+  <link rel="canonical" href="https://dataindp.com/solar-calculator.html">
+  <meta property="og:title" content="Solar Savings Calculator — Data in DP">
+  <meta property="og:description" content="County-level solar payback periods, 25-year ROI, and annual savings for a 4–10 kW rooftop system.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dataindp.com/solar-calculator.html">
+
+  <!-- AdSense & Analytics (hub-wide) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Solar Savings Calculator",
+    "url": "https://dataindp.com/solar-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Estimate solar payback period, 25-year ROI, and annual savings for a 4-10 kW rooftop system in any of 3,100+ U.S. counties.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Data in DP", "url": "https://dataindp.com/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calc-asof { display: inline-block; font-size: 0.85em; color: #666; background: #f0f4f8; padding: 6px 10px; border-radius: 6px; margin-top: 10px; }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 6px; font-size: 0.95em; }
+    .calc-field input[type="text"] { width: 100%; max-width: 340px; padding: 10px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .calc-field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-hint { font-size: 0.83em; color: #888; margin: 5px 0 0; }
+    .search-container input[type="text"] { width: 100%; padding: 12px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .search-container input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-results-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 18px; }
+    .calc-results-box h3 { color: var(--primary); margin: 0 0 12px; font-size: 1.1em; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    .calc-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #e3e8ee; }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row .lab { color: #555; }
+    .calc-row .val { color: var(--primary); font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .slider-row { display: flex; align-items: center; gap: 12px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: #e67e22; }
+    .slider-value { font-weight: bold; color: var(--primary); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+    .calc-note { background: #f0f4f8; padding: 10px 14px; border-left: 4px solid #ccc; border-radius: 6px; font-size: 0.85em; color: #555; margin-top: 14px; }
+    .calc-error { color: #b34700; background: #fdf3e7; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+    .calc-loading { color: #999; font-style: italic; font-size: 0.9em; margin: 8px 0 0; }
+    .calc-cta { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .calc-cta:hover { background: #16405f; }
+    @media (max-width: 600px) { .calc-row { flex-direction: column; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Solar Savings Calculator</h1>
+      <p class="subtitle">Search any of <strong>3,100+ U.S. counties</strong> to see the <strong>payback period</strong>, <strong>25-year ROI</strong>, and <strong>annual savings</strong> for a rooftop solar system — sized 4 to 10 kW.</p>
+      <span class="calc-asof" id="dataAsOf">Loading data&hellip;</span>
+    </header>
+
+    <div class="content-section">
+      <div class="search-container">
+        <input type="text" id="countySearch" placeholder="Search for a county (e.g., York, Los Angeles)..." autocomplete="off">
+        <ul id="countyResults" class="search-results"></ul>
+      </div>
+      <p class="calc-loading" id="loadingNote">Loading county data&hellip;</p>
+
+      <div class="calc-field" style="margin-top:18px;">
+        <label for="sizeSlider">System size</label>
+        <div class="slider-row">
+          <input type="range" id="sizeSlider" min="4" max="10" step="0.5" value="6">
+          <span class="slider-value" id="sizeValue">6.0 kW</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label for="billInput">Your monthly electric bill ($, optional)</label>
+        <input type="text" id="billInput" inputmode="decimal" placeholder="e.g., 180">
+        <p class="calc-hint">County savings figures assume a typical household's electricity usage. Enter your bill to see your own annual spend next to the estimate.</p>
+      </div>
+
+      <div class="calc-results-box">
+        <h3 id="resultTitle">County snapshot</h3>
+        <div class="calc-row">
+          <span class="lab">Estimated annual savings</span>
+          <span class="val" id="outSavings">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Payback period</span>
+          <span class="val" id="outPayback">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">25-year ROI</span>
+          <span class="val" id="outRoi">&ndash;</span>
+        </div>
+        <div class="calc-row" id="billRow" style="display:none;">
+          <span class="lab">Your estimated annual electric spend</span>
+          <span class="val" id="outBill">&ndash;</span>
+        </div>
+        <p class="calc-note" id="billNote" style="display:none;">Your savings depend on how much electricity you actually use — county figures assume a typical household, so compare the estimate with your annual spend above.</p>
+        <div class="calc-note">
+          <strong>Scaling assumption:</strong> system cost and production are assumed to grow
+          linearly with size, so annual savings scale with size / 6 kW and the payback period
+          scales with 6 kW / size. The 25-year ROI is unchanged under this assumption.
+        </div>
+      </div>
+
+      <noscript>
+        <p>This interactive calculator requires JavaScript. You can still browse county-level solar
+        payback periods, 25-year ROI, and electricity rate data on the
+        <a href="https://solar.dataindp.com">Solar ROI platform</a>.</p>
+      </noscript>
+    </div>
+
+    <div class="content-section">
+      <h2>How the numbers are produced</h2>
+      <p>Each county's baseline describes a <strong>6 kW residential system</strong> after the 30%
+      federal Investment Tax Credit. Production comes from <strong>NREL solar radiation data</strong>
+      for the county, savings are priced at <strong>local EIA electricity rates</strong> with a
+      2.5% annual rate escalation and 0.5% panel degradation, and the <strong>payback period</strong>
+      is the year when cumulative savings exceed the net system cost.</p>
+      <p>Location is the biggest lever: the same panel array can pay for itself in under a decade
+      in high-rate, high-sun states while stretching past fifteen years in low-rate markets. If
+      your roof is shaded or your usage is unusually high or low, treat the county estimate as a
+      central case rather than a prediction.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Where the data comes from</h2>
+      <p>Solar radiation data comes from <strong>NREL (NSRDB)</strong> and electricity rates from
+      <strong>U.S. EIA</strong> — the same datasets that power the
+      <a href="https://solar.dataindp.com">Solar ROI platform</a>, where you can explore payback
+      periods, ROI, and rate data county by county. For formulas and caveats, see the
+      <a href="/methodology.html">methodology page</a>.</p>
+      <p style="margin-top:18px;"><a class="calc-cta" href="https://solar.dataindp.com/">See full county-by-county data &rarr;</a></p>
+      <p>This tool is for education and research. It is not financial advice.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Data Analysis &amp; Editorial Team:</strong> This page is maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/calculators.html">Calculators</a> | <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var SOLAR_URL = 'https://solar.dataindp.com/data/dashboard_solar.json';
+    var BASE_SIZE_KW = 6;
+
+    var counties = {};  // fips -> county record
+    var selected = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function money(v) {
+      if (!isFinite(v)) return '–';
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtDate(iso) {
+      try {
+        var datePart = String(iso).split('T')[0];
+        var d = new Date(datePart + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (e) { return ''; }
+    }
+
+    function num(el) {
+      var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+      return isFinite(v) ? v : NaN;
+    }
+
+    function setupSearch(inputId, listId, onSelect) {
+      var input = $(inputId);
+      var list = $(listId);
+      var sorted = Object.keys(counties).sort(function (a, b) {
+        return counties[a].name.localeCompare(counties[b].name);
+      });
+
+      function renderOptions(query) {
+        var q = (query || '').toLowerCase();
+        var filtered = sorted.filter(function (key) {
+          return counties[key].name.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 100);
+        list.innerHTML = filtered.length === 0
+          ? '<li style="color:#999;cursor:default;">No counties found</li>'
+          : filtered.map(function (key) {
+              return '<li data-fips="' + key + '">' + counties[key].name + '</li>';
+            }).join('');
+        list.style.display = 'block';
+      }
+
+      input.addEventListener('focus', function () { renderOptions(input.value); });
+      input.addEventListener('input', function () { renderOptions(input.value); });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.search-container')) list.style.display = 'none';
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (li && li.dataset.fips) {
+          input.value = counties[li.dataset.fips].name;
+          list.style.display = 'none';
+          onSelect(li.dataset.fips);
+        }
+      });
+    }
+
+    function render() {
+      var size = parseFloat($('sizeSlider').value);
+      $('sizeValue').textContent = size.toFixed(1) + ' kW';
+
+      if (!selected) {
+        $('resultTitle').textContent = 'County snapshot';
+        $('outSavings').textContent = '–';
+        $('outPayback').textContent = '–';
+        $('outRoi').textContent = '–';
+        return;
+      }
+
+      var factor = size / BASE_SIZE_KW;
+      var baseSavings = parseFloat(selected.annual_savings);
+      var basePayback = parseFloat(selected.payback_years);
+      var roi = parseFloat(selected.roi_25y_pct);
+
+      $('resultTitle').textContent = 'County snapshot — ' + selected.name + ' (' + size.toFixed(1) + ' kW system)';
+      $('outSavings').textContent = isFinite(baseSavings) ? money(baseSavings * factor) + ' / year' : 'N/A';
+      $('outPayback').textContent = isFinite(basePayback) ? (basePayback * (BASE_SIZE_KW / size)).toFixed(1) + ' years' : 'N/A';
+      $('outRoi').textContent = isFinite(roi) ? roi.toFixed(0) + '%' : 'N/A';
+
+      var bill = num($('billInput'));
+      if (bill > 0) {
+        $('billRow').style.display = 'flex';
+        $('outBill').textContent = money(bill * 12);
+        $('billNote').style.display = 'block';
+      } else {
+        $('billRow').style.display = 'none';
+        $('billNote').style.display = 'none';
+      }
+    }
+
+    $('sizeSlider').addEventListener('input', render);
+    $('billInput').addEventListener('input', render);
+
+    function showDataError() {
+      $('loadingNote').textContent = 'Data is currently unavailable. Please try again later.';
+      $('dataAsOf').textContent = 'Data is currently unavailable';
+      $('loadingNote').className = 'calc-error';
+    }
+
+    fetch(SOLAR_URL)
+      .then(function (r) { if (!r.ok) throw new Error('solar'); return r.json(); })
+      .then(function (json) {
+        counties = json.counties || {};
+
+        var meta = json.metadata || {};
+        var asOf = fmtDate(meta.generated_at);
+        if (asOf) $('dataAsOf').textContent = 'Data as of ' + asOf + ' · Source: solar.dataindp.com';
+        else $('dataAsOf').textContent = 'Source: solar.dataindp.com';
+
+        $('loadingNote').style.display = 'none';
+        setupSearch('countySearch', 'countyResults', function (fips) {
+          selected = counties[fips];
+          render();
+        });
+        render();
+      })
+      .catch(function (err) {
+        console.error('Data load failed:', err);
+        showDataError();
+      });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

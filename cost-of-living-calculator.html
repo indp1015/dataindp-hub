@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cost of Living Comparison — Compare Two U.S. Counties | Data in DP</title>
+  <meta name="description" content="Free cost of living comparison for 3,200+ U.S. counties. Pick two counties and compare the cost of living index, median income, rent, home values, and purchasing power — plus the salary you'd need to keep the same standard of living.">
+
+  <link rel="canonical" href="https://dataindp.com/cost-of-living-calculator.html">
+  <meta property="og:title" content="Cost of Living Comparison — Data in DP">
+  <meta property="og:description" content="Compare prices, incomes, rents, and purchasing power between any two U.S. counties, and see the salary needed to break even on a move.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dataindp.com/cost-of-living-calculator.html">
+
+  <!-- AdSense & Analytics (hub-wide) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cost of Living Comparison",
+    "url": "https://dataindp.com/cost-of-living-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare cost of living indexes, incomes, rents, home values, and purchasing power between two U.S. counties, and estimate the salary needed to keep the same standard of living after a move.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Data in DP", "url": "https://dataindp.com/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calc-asof { display: inline-block; font-size: 0.85em; color: #666; background: #f0f4f8; padding: 6px 10px; border-radius: 6px; margin-top: 10px; }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 6px; font-size: 0.95em; }
+    .calc-field input { width: 100%; max-width: 340px; padding: 10px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .calc-field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .search-container input[type="text"] { width: 100%; padding: 12px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .search-container input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .search-label { font-weight: 600; color: var(--primary); margin-bottom: 6px; display: block; }
+    .calc-compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .calc-compare-table th { background: #f0f4f8; color: var(--primary); text-align: left; padding: 9px 10px; border-bottom: 2px solid var(--primary); white-space: nowrap; }
+    .calc-compare-table td { padding: 9px 10px; border-bottom: 1px solid #eee; }
+    .calc-compare-table td.num, .calc-compare-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-compare-table td:nth-child(3) { background: #f8fbff; }
+    .calc-verdict { background: #f0f4f8; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin-top: 14px; font-size: 0.97em; }
+    .calc-note { background: #f0f4f8; padding: 10px 14px; border-left: 4px solid #ccc; border-radius: 6px; font-size: 0.85em; color: #555; margin-top: 14px; }
+    .calc-error { color: #b34700; background: #fdf3e7; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+    .calc-loading { color: #999; font-style: italic; font-size: 0.9em; margin: 8px 0 0; }
+    .calc-cta { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .calc-cta:hover { background: #16405f; }
+    @media (max-width: 700px) { .calc-compare-table { font-size: 0.85em; } .calc-compare-table th, .calc-compare-table td { padding: 6px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cost of Living Comparison</h1>
+      <p class="subtitle">Pick two <strong>U.S. counties</strong> and compare the true cost of living — prices, income, rent, home values, and <strong>purchasing power</strong> — plus the salary you'd need to keep the same standard of living after a move.</p>
+      <span class="calc-asof" id="dataAsOf">Loading data&hellip;</span>
+    </header>
+
+    <div class="content-section">
+      <div class="search-container" style="margin-bottom:18px;">
+        <span class="search-label">Moving from</span>
+        <input type="text" id="fromSearch" placeholder="Search for a county (e.g., Cook, Denver)..." autocomplete="off">
+        <ul id="fromResults" class="search-results"></ul>
+      </div>
+      <div class="search-container" style="margin-bottom:18px;">
+        <span class="search-label">Moving to</span>
+        <input type="text" id="toSearch" placeholder="Search for a county (e.g., York, Travis)..." autocomplete="off">
+        <ul id="toResults" class="search-results"></ul>
+      </div>
+      <p class="calc-loading" id="loadingNote">Loading county data&hellip; (about 2.6 MB, fetched once)</p>
+
+      <div class="calc-field" style="margin-top:18px;">
+        <label for="salaryInput">Your current annual salary ($)</label>
+        <input type="text" id="salaryInput" inputmode="numeric" value="75000">
+        <p class="calc-hint">We'll estimate what salary in the destination county keeps the same purchasing power.</p>
+      </div>
+
+      <div id="compareArea">
+        <table class="calc-compare-table" id="compareTable" style="display:none;">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th id="thFrom">From county</th>
+              <th id="thTo">To county</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Cost of living index (U.S. avg = 100)</td><td class="num" id="td-rpp-from">&ndash;</td><td class="num" id="td-rpp-to">&ndash;</td></tr>
+            <tr><td>Median household income</td><td class="num" id="td-income-from">&ndash;</td><td class="num" id="td-income-to">&ndash;</td></tr>
+            <tr><td>Median rent</td><td class="num" id="td-rent-from">&ndash;</td><td class="num" id="td-rent-to">&ndash;</td></tr>
+            <tr><td>Median home value</td><td class="num" id="td-home-from">&ndash;</td><td class="num" id="td-home-to">&ndash;</td></tr>
+            <tr><td>Annual purchasing power</td><td class="num" id="td-power-from">&ndash;</td><td class="num" id="td-power-to">&ndash;</td></tr>
+          </tbody>
+        </table>
+
+        <div class="calc-verdict" id="salaryBox" style="display:none;">
+          <span id="salaryLine"></span>
+        </div>
+        <div class="calc-verdict" id="verdictBox" style="display:none;"></div>
+      </div>
+
+      <noscript>
+        <p>This interactive comparison requires JavaScript. You can still browse regional price
+        parities, incomes, rents, and purchasing power for every U.S. county on the
+        <a href="https://costofliving.dataindp.com">Cost of Living platform</a>.</p>
+      </noscript>
+    </div>
+
+    <div class="content-section">
+      <h2>How the comparison works</h2>
+      <p>The <strong>cost of living index</strong> is the county's regional price parity (RPP) from
+      the Bureau of Economic Analysis, rescaled so the national average equals 100. An index of 89
+      means prices run about 11% below the national average; 112 means roughly 12% above.</p>
+      <p>The <strong>salary equivalence</strong> line scales your current salary by the ratio of the
+      two counties' price indexes:</p>
+      <p style="background:#f0f4f8;padding:12px 16px;border-left:4px solid var(--primary);border-radius:6px;">
+        <strong>Salary needed</strong> = Your salary &times; (RPP<sub>to</sub> / RPP<sub>from</sub>)
+      </p>
+      <p><strong>Purchasing power</strong> applies each county's price index to its own median
+      income, showing what that income actually buys locally — often the single most revealing
+      number when two counties have similar salaries but very different price levels.</p>
+      <p>These are county-wide averages. Housing dominates most household budgets, and prices vary
+      sharply within counties, so use the comparison to rank candidates rather than to budget to
+      the dollar.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Where the data comes from</h2>
+      <p>Regional price parities come from the <strong>U.S. Bureau of Economic Analysis</strong>,
+      and income, rent, and home value figures from the <strong>U.S. Census Bureau (ACS)</strong> —
+      the same datasets that power the
+      <a href="https://costofliving.dataindp.com">Cost of Living platform</a>, which adds price
+      trends, expenditure structure, and rankings for every county. For formulas and caveats, see
+      the <a href="/methodology.html">methodology page</a>.</p>
+      <p style="margin-top:18px;"><a class="calc-cta" href="https://costofliving.dataindp.com/">See full county-by-county data &rarr;</a></p>
+      <p>This tool is for education and research. It is not financial advice.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Data Analysis &amp; Editorial Team:</strong> This page is maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/calculators.html">Calculators</a> | <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var COL_URL = 'https://costofliving.dataindp.com/data/cost_of_living.json';
+
+    var counties = {};  // fips -> county record
+    var fromCounty = null;
+    var toCounty = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function money(v) {
+      if (!isFinite(v)) return '–';
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtDate(iso) {
+      try {
+        var datePart = String(iso).split('T')[0];
+        var d = new Date(datePart + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (e) { return ''; }
+    }
+
+    function num(el) {
+      var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+      return isFinite(v) ? v : NaN;
+    }
+
+    function setupSearch(inputId, listId, onSelect) {
+      var input = $(inputId);
+      var list = $(listId);
+      var sorted = Object.keys(counties).sort(function (a, b) {
+        return counties[a].name.localeCompare(counties[b].name);
+      });
+
+      function renderOptions(query) {
+        var q = (query || '').toLowerCase();
+        var filtered = sorted.filter(function (key) {
+          return counties[key].name.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 100);
+        list.innerHTML = filtered.length === 0
+          ? '<li style="color:#999;cursor:default;">No counties found</li>'
+          : filtered.map(function (key) {
+              return '<li data-fips="' + key + '">' + counties[key].name + '</li>';
+            }).join('');
+        list.style.display = 'block';
+      }
+
+      input.addEventListener('focus', function () { renderOptions(input.value); });
+      input.addEventListener('input', function () { renderOptions(input.value); });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.search-container')) list.style.display = 'none';
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (li && li.dataset.fips) {
+          input.value = counties[li.dataset.fips].name;
+          list.style.display = 'none';
+          onSelect(li.dataset.fips);
+        }
+      });
+    }
+
+    function setText(id, value) { $(id).textContent = value; }
+
+    function render() {
+      var haveBoth = fromCounty && toCounty;
+      $('compareTable').style.display = haveBoth ? 'table' : 'none';
+      $('salaryBox').style.display = haveBoth ? 'block' : 'none';
+      $('verdictBox').style.display = haveBoth ? 'block' : 'none';
+      if (!haveBoth) return;
+
+      var f = fromCounty, t = toCounty;
+      $('thFrom').textContent = f.name;
+      $('thTo').textContent = t.name;
+
+      setText('td-rpp-from', f.rpp_overall != null ? f.rpp_overall.toFixed(1) : '–');
+      setText('td-rpp-to', t.rpp_overall != null ? t.rpp_overall.toFixed(1) : '–');
+      setText('td-income-from', f.income != null ? money(f.income) : '–');
+      setText('td-income-to', t.income != null ? money(t.income) : '–');
+      setText('td-rent-from', f.rent != null ? money(f.rent) + ' / mo' : '–');
+      setText('td-rent-to', t.rent != null ? money(t.rent) + ' / mo' : '–');
+      setText('td-home-from', f.home_value != null ? money(f.home_value) : '–');
+      setText('td-home-to', t.home_value != null ? money(t.home_value) : '–');
+      setText('td-power-from', f.purchasing_power != null ? money(f.purchasing_power) : '–');
+      setText('td-power-to', t.purchasing_power != null ? money(t.purchasing_power) : '–');
+
+      var salary = num($('salaryInput'));
+      if (salary > 0 && f.rpp_overall > 0 && t.rpp_overall != null) {
+        var needed = salary * (t.rpp_overall / f.rpp_overall);
+        $('salaryLine').innerHTML = 'To match <strong>' + money(salary) + '</strong> in ' +
+          f.name + ', you would need about <strong>' + money(needed) + '</strong> in ' + t.name + '.';
+      } else {
+        $('salaryLine').textContent = 'Enter a salary above to see the equivalent in ' + t.name + '.';
+      }
+
+      if (f.rpp_overall != null && t.rpp_overall != null) {
+        var diffPct = (1 - t.rpp_overall / f.rpp_overall) * 100;
+        var cheaper, pricier;
+        if (t.rpp_overall < f.rpp_overall) { cheaper = t; pricier = f; }
+        else if (t.rpp_overall > f.rpp_overall) { cheaper = f; pricier = t; }
+
+        if (!cheaper) {
+          $('verdictBox').textContent = 'Both counties sit at the same price level — your money goes about equally far in each.';
+        } else {
+          $('verdictBox').textContent = cheaper.name + ' is about ' + Math.round(Math.abs(diffPct)) +
+            '% cheaper than ' + pricier.name + ' overall, so the same salary stretches further there.';
+        }
+      }
+    }
+
+    $('salaryInput').addEventListener('input', render);
+
+    function showDataError() {
+      $('loadingNote').textContent = 'Data is currently unavailable. Please try again later.';
+      $('dataAsOf').textContent = 'Data is currently unavailable';
+      $('loadingNote').className = 'calc-error';
+    }
+
+    fetch(COL_URL)
+      .then(function (r) { if (!r.ok) throw new Error('cost-of-living'); return r.json(); })
+      .then(function (json) {
+        counties = json.counties || {};
+
+        var meta = json.metadata || {};
+        var asOf = fmtDate(meta.generated_at);
+        if (asOf) $('dataAsOf').textContent = 'Data as of ' + asOf + ' · Source: costofliving.dataindp.com';
+        else $('dataAsOf').textContent = 'Source: costofliving.dataindp.com';
+
+        $('loadingNote').style.display = 'none';
+        setupSearch('fromSearch', 'fromResults', function (fips) {
+          fromCounty = counties[fips];
+          render();
+        });
+        setupSearch('toSearch', 'toResults', function (fips) {
+          toCounty = counties[fips];
+          render();
+        });
+        render();
+      })
+      .catch(function (err) {
+        console.error('Data load failed:', err);
+        showDataError();
+      });
+  })();
+  </script>
+</body>
+</html>

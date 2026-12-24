@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Tax Calculator — Estimate Annual and Monthly Taxes by County | Data in DP</title>
+  <meta name="description" content="Free property tax calculator for 3,100+ U.S. counties. Pick a county, enter a home value, and see the estimated annual and monthly property tax using the county's effective tax rate — compared to the U.S. average.">
+
+  <link rel="canonical" href="https://dataindp.com/property-tax-calculator.html">
+  <meta property="og:title" content="Property Tax Calculator — Data in DP">
+  <meta property="og:description" content="Pick any U.S. county, enter a home value, and estimate annual and monthly property tax from the county's effective rate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dataindp.com/property-tax-calculator.html">
+
+  <!-- AdSense & Analytics (hub-wide) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Property Tax Calculator",
+    "url": "https://dataindp.com/property-tax-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Estimate annual and monthly property taxes for any of 3,100+ U.S. counties using effective tax rates and median home values from public data.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Data in DP", "url": "https://dataindp.com/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calc-asof { display: inline-block; font-size: 0.85em; color: #666; background: #f0f4f8; padding: 6px 10px; border-radius: 6px; margin-top: 10px; }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 6px; font-size: 0.95em; }
+    .calc-field input { width: 100%; max-width: 340px; padding: 10px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .calc-field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-hint { font-size: 0.83em; color: #888; margin: 5px 0 0; }
+    .search-container input[type="text"] { width: 100%; padding: 12px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .search-container input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-results-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 18px; }
+    .calc-results-box h3 { color: var(--primary); margin: 0 0 12px; font-size: 1.1em; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    .calc-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #e3e8ee; }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row .lab { color: #555; }
+    .calc-row .val { color: var(--primary); font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-row.total { border-top: 2px solid #d7dee6; margin-top: 8px; padding-top: 12px; }
+    .calc-row.total .lab, .calc-row.total .val { font-weight: bold; }
+    .calc-row.total .val { font-size: 1.2em; color: var(--accent); }
+    .calc-verdict { background: #f0f4f8; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin-top: 14px; font-size: 0.97em; }
+    .calc-error { color: #b34700; background: #fdf3e7; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+    .calc-loading { color: #999; font-style: italic; font-size: 0.9em; margin: 8px 0 0; }
+    .calc-cta { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .calc-cta:hover { background: #16405f; }
+    @media (max-width: 600px) { .calc-row { flex-direction: column; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Property Tax Calculator</h1>
+      <p class="subtitle">Pick any of <strong>3,100+ U.S. counties</strong>, enter a home value, and estimate the annual and monthly property tax from the county's <strong>effective tax rate</strong> — benchmarked against the national average.</p>
+      <span class="calc-asof" id="dataAsOf">Loading data&hellip;</span>
+    </header>
+
+    <div class="content-section">
+      <h2 style="font-size:1.2em;">1. Choose a county</h2>
+      <div class="search-container">
+        <input type="text" id="countySearch" placeholder="Search for a county (e.g., York, Los Angeles)..." autocomplete="off">
+        <ul id="countyResults" class="search-results"></ul>
+      </div>
+      <p class="calc-loading" id="loadingNote">Loading county data&hellip;</p>
+
+      <h2 style="font-size:1.2em; margin-top:25px;">2. Enter the home value</h2>
+      <div class="calc-field">
+        <label for="homeValue">Home value ($)</label>
+        <input type="text" id="homeValue" inputmode="numeric" value="300000">
+        <p class="calc-hint" id="homeValueHint">Defaults to the county's median home value once you pick a county. Edit it freely.</p>
+      </div>
+
+      <div class="calc-results-box">
+        <h3>Estimated property tax</h3>
+        <div class="calc-row">
+          <span class="lab">County effective tax rate</span>
+          <span class="val" id="outRate">&ndash;</span>
+        </div>
+        <div class="calc-row total">
+          <span class="lab">Estimated annual property tax</span>
+          <span class="val" id="outAnnual">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Monthly (added to escrow)</span>
+          <span class="val" id="outMonthly">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Compared to the U.S. average</span>
+          <span class="val" id="outCompare">&ndash;</span>
+        </div>
+        <div class="calc-verdict" id="verdictBox" style="display:none;"></div>
+      </div>
+
+      <noscript>
+        <p>This interactive calculator requires JavaScript. You can still browse effective tax
+        rates, median tax bills, and state rankings for every U.S. county on the
+        <a href="https://propertytax.dataindp.com">Property Tax platform</a>.</p>
+      </noscript>
+    </div>
+
+    <div class="content-section">
+      <h2>How the estimate is calculated</h2>
+      <p>The estimate applies the county's <strong>effective property tax rate</strong> — actual taxes
+      collected divided by median home value — to the value you enter:</p>
+      <p style="background:#f0f4f8;padding:12px 16px;border-left:4px solid var(--primary);border-radius:6px;">
+        <strong>Annual tax</strong> = Home value &times; Effective tax rate
+      </p>
+      <p>Effective rates already fold in exemptions, assessment ratios, and overlapping levies
+      (county, city, school district), so they are the fairest way to compare tax burden across
+      state lines. A nominal millage rate tells you very little on its own; the effective rate
+      tells you what homeowners in that county actually pay as a share of home value.</p>
+      <p>Because rates are a county-level average, your exact bill depends on the parcel's
+      assessed value, local exemptions, and any special districts. Treat the result as a
+      planning figure, not a quote.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Where the data comes from</h2>
+      <p>Effective tax rates and median home values come from <strong>U.S. Census Bureau (ACS)</strong>
+      data, and national benchmarks from our own county roll-up — the same datasets that power the
+      <a href="https://propertytax.dataindp.com">Property Tax platform</a>, where you can browse
+      every county's rate, tax amount, and state-level rankings. For formulas and caveats, see the
+      <a href="/methodology.html">methodology page</a>.</p>
+      <p style="margin-top:18px;"><a class="calc-cta" href="https://propertytax.dataindp.com/">See full county-by-county data &rarr;</a></p>
+      <p>This tool is for education and research. It is not financial or tax advice.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Data Analysis &amp; Editorial Team:</strong> This page is maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/calculators.html">Calculators</a> | <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var HOUSING_URL = 'https://housing.dataindp.com/data/dashboard_data.json';
+    var TAX_STATS_URL = 'https://propertytax.dataindp.com/data/tax_stats.json';
+
+    var counties = {};   // slug -> county record (housing dashboard)
+    var stats = null;    // tax_stats.json
+    var selected = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function money(v) {
+      if (!isFinite(v)) return '–';
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtDate(iso) {
+      try {
+        var datePart = String(iso).split('T')[0];
+        var d = new Date(datePart + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (e) { return ''; }
+    }
+
+    function num(el) {
+      var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+      return isFinite(v) ? v : NaN;
+    }
+
+    function setupSearch(inputId, listId, onSelect) {
+      var input = $(inputId);
+      var list = $(listId);
+      var sorted = Object.keys(counties).sort(function (a, b) {
+        return counties[a].name.localeCompare(counties[b].name);
+      });
+
+      function renderOptions(query) {
+        var q = (query || '').toLowerCase();
+        var filtered = sorted.filter(function (slug) {
+          return counties[slug].name.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 100);
+        list.innerHTML = filtered.length === 0
+          ? '<li style="color:#999;cursor:default;">No counties found</li>'
+          : filtered.map(function (slug) {
+              return '<li data-slug="' + slug + '">' + counties[slug].name + '</li>';
+            }).join('');
+        list.style.display = 'block';
+      }
+
+      input.addEventListener('focus', function () { renderOptions(input.value); });
+      input.addEventListener('input', function () { renderOptions(input.value); });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.search-container')) list.style.display = 'none';
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (li && li.dataset.slug) {
+          input.value = counties[li.dataset.slug].name;
+          list.style.display = 'none';
+          onSelect(li.dataset.slug);
+        }
+      });
+    }
+
+    function render() {
+      var value = num($('homeValue'));
+      var rate = selected && selected.tax_rate != null ? selected.tax_rate : null;
+
+      if (rate != null) {
+        $('outRate').textContent = rate.toFixed(2) + '%';
+      } else {
+        $('outRate').textContent = 'Pick a county above';
+      }
+
+      if (rate != null && value > 0) {
+        var annual = value * (rate / 100);
+        $('outAnnual').textContent = money(annual);
+        $('outMonthly').textContent = money(annual / 12);
+      } else {
+        $('outAnnual').textContent = '–';
+        $('outMonthly').textContent = '–';
+      }
+
+      renderCompare(rate);
+      renderVerdict();
+    }
+
+    function renderCompare(rate) {
+      var el = $('outCompare');
+      if (!stats || rate == null) { el.textContent = '–'; return; }
+      var avg = parseFloat(stats.avg_effective_tax_rate);
+      if (!isFinite(avg) || avg <= 0) { el.textContent = '–'; return; }
+      el.textContent = rate.toFixed(2) + '% vs ' + avg.toFixed(2) + '% U.S. average';
+    }
+
+    function renderVerdict() {
+      var box = $('verdictBox');
+      if (!stats || !selected || selected.tax_rate == null) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+
+      var avg = parseFloat(stats.avg_effective_tax_rate);
+      var rate = selected.tax_rate;
+      var parts = [];
+
+      if (isFinite(avg) && avg > 0) {
+        var diffPct = (rate - avg) / avg * 100;
+        if (Math.abs(diffPct) < 5) {
+          parts.push('At ' + rate.toFixed(2) + '%, ' + selected.name + ' sits roughly in line with the national average effective rate of ' + avg.toFixed(2) + '%.');
+        } else if (diffPct > 0) {
+          parts.push('At ' + rate.toFixed(2) + '%, ' + selected.name + ' is about ' + Math.round(diffPct) + '% above the national average effective rate of ' + avg.toFixed(2) + '%.');
+        } else {
+          parts.push('At ' + rate.toFixed(2) + '%, ' + selected.name + ' is about ' + Math.round(-diffPct) + '% below the national average effective rate of ' + avg.toFixed(2) + '%.');
+        }
+      }
+
+      var hiState = stats.highest_tax_state;
+      var hiRate = parseFloat(stats.highest_tax_rate);
+      if (hiState && isFinite(hiRate)) {
+        parts.push('For scale: ' + hiState + ' has the highest effective property tax rate in the U.S. at ' + hiRate.toFixed(2) + '%.');
+      }
+
+      box.innerHTML = parts.join(' ');
+    }
+
+    $('homeValue').addEventListener('input', render);
+
+    function showDataError() {
+      $('loadingNote').textContent = 'Data is currently unavailable. County tax rates need the data feed — please try again later.';
+      $('dataAsOf').textContent = 'Data is currently unavailable';
+      $('loadingNote').className = 'calc-error';
+    }
+
+    Promise.all([
+      fetch(HOUSING_URL).then(function (r) { if (!r.ok) throw new Error('housing'); return r.json(); }),
+      fetch(TAX_STATS_URL).then(function (r) { if (!r.ok) throw new Error('stats'); return r.json(); })
+    ]).then(function (results) {
+      counties = results[0].counties || {};
+      stats = results[1];
+
+      var meta = results[0].metadata || {};
+      var asOf = fmtDate(meta.generated_at);
+      if (asOf) $('dataAsOf').textContent = 'Data as of ' + asOf + ' · Source: housing.dataindp.com';
+      else $('dataAsOf').textContent = 'Source: housing.dataindp.com';
+
+      $('loadingNote').style.display = 'none';
+      setupSearch('countySearch', 'countyResults', function (slug) {
+        selected = counties[slug];
+        if (selected.home_price != null) {
+          $('homeValue').value = Math.round(selected.home_price).toString();
+        }
+        render();
+      });
+      render();
+    }).catch(function (err) {
+      console.error('Data load failed:', err);
+      showDataError();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

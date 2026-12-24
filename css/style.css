@@ -83,3 +83,12 @@ h1 { color: var(--primary); margin-bottom: 10px; font-size: 2.5em; }
 footer { text-align: center; margin-top: 60px; padding: 30px 20px; border-top: 1px solid #ddd; font-size: 0.9em; color: #888; }
 footer a { color: var(--primary); text-decoration: none; margin: 0 10px; font-weight: bold; }
 footer a:hover { text-decoration: underline; }
+
+/* Plan Your Move journey strip (P2-8, additive) */
+.journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.journey-step { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 16px; text-decoration: none; color: var(--text); display: block; transition: box-shadow 0.2s, transform 0.2s; }
+.journey-step:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.08); transform: translateY(-3px); }
+.journey-num { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; background: var(--primary); color: #fff; border-radius: 50%; font-weight: bold; font-size: 0.9em; }
+.journey-step h4 { margin: 10px 0 6px; color: var(--primary); font-size: 1em; }
+.journey-step p { margin: 0 0 10px; font-size: 0.88em; color: #555; line-height: 1.5; }
+.journey-step .go { color: var(--accent); font-weight: bold; font-size: 0.85em; }

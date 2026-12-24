@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Payment Calculator — Monthly P&I, PITI and Payoff Date | Data in DP</title>
+  <meta name="description" content="Free mortgage payment calculator. Enter a home price, down payment, and rate to see your monthly principal and interest, total interest, payoff date, and full PITI with county-level property tax and insurance for 3,100+ U.S. counties.">
+
+  <link rel="canonical" href="https://dataindp.com/mortgage-calculator.html">
+  <meta property="og:title" content="Mortgage Payment Calculator — Data in DP">
+  <meta property="og:description" content="See your true monthly payment: principal, interest, plus county-level property tax and insurance for any U.S. county.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dataindp.com/mortgage-calculator.html">
+
+  <!-- AdSense & Analytics (hub-wide) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Payment Calculator",
+    "url": "https://dataindp.com/mortgage-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Estimate monthly principal and interest, total loan cost, payoff date, and full PITI with county-level property tax and insurance data for 3,100+ U.S. counties.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Data in DP", "url": "https://dataindp.com/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calc-asof { display: inline-block; font-size: 0.85em; color: #666; background: #f0f4f8; padding: 6px 10px; border-radius: 6px; margin-top: 10px; }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 6px; font-size: 0.95em; }
+    .calc-field input, .calc-field select { padding: 10px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .calc-field input:focus, .calc-field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-inline { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .calc-inline input { flex: 1; min-width: 110px; width: auto; }
+    .calc-inline select { flex: 0 0 auto; width: auto; }
+    .calc-unit-btns { display: inline-flex; border: 1px solid var(--primary); border-radius: 8px; overflow: hidden; }
+    .calc-unit-btns button { border: none; background: #fff; color: var(--primary); font-weight: bold; padding: 10px 14px; cursor: pointer; font-size: 0.95em; }
+    .calc-unit-btns button.active { background: var(--primary); color: #fff; }
+    .calc-hint { font-size: 0.83em; color: #888; margin: 5px 0 0; }
+    .search-container input[type="text"] { width: 100%; padding: 12px; font-size: 1em; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .search-container input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26, 61, 92, 0.2); }
+    .calc-results-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 18px; }
+    .calc-results-box h3 { color: var(--primary); margin: 0 0 12px; font-size: 1.1em; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    .calc-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #e3e8ee; }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row .lab { color: #555; }
+    .calc-row .val { color: var(--primary); font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-row.total { border-top: 2px solid #d7dee6; margin-top: 8px; padding-top: 12px; }
+    .calc-row.total .lab, .calc-row.total .val { font-weight: bold; }
+    .calc-row.total .val { font-size: 1.2em; color: var(--accent); }
+    .calc-error { color: #b34700; background: #fdf3e7; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+    .calc-loading { color: #999; font-style: italic; font-size: 0.9em; margin: 8px 0 0; }
+    .calc-cta { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .calc-cta:hover { background: #16405f; }
+    @media (max-width: 600px) { .calc-row { flex-direction: column; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mortgage Payment Calculator</h1>
+      <p class="subtitle">Enter a home price, down payment, and rate to see your <strong>monthly payment</strong>, total interest, payoff date — and the full <strong>PITI</strong> picture once you add a county.</p>
+      <span class="calc-asof" id="dataAsOf">Loading data&hellip;</span>
+    </header>
+
+    <div class="content-section">
+      <div class="calc-field">
+        <label for="homePrice">Home price ($)</label>
+        <input type="text" id="homePrice" inputmode="numeric" value="350000">
+      </div>
+
+      <div class="calc-field">
+        <label for="downValue">Down payment</label>
+        <div class="calc-inline">
+          <input type="text" id="downValue" inputmode="decimal" value="20">
+          <span class="calc-unit-btns" role="group" aria-label="Down payment unit">
+            <button type="button" id="unitPct" class="active">%</button>
+            <button type="button" id="unitUsd">$</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label for="rateInput">Interest rate (% per year)</label>
+        <div class="calc-inline">
+          <input type="text" id="rateInput" inputmode="decimal" value="7.0">
+          <span class="calc-hint" id="rateNote">Enter the rate quoted by your lender</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label for="termSelect">Loan term</label>
+        <select id="termSelect">
+          <option value="30" selected>30 years</option>
+          <option value="20">20 years</option>
+          <option value="15">15 years</option>
+        </select>
+      </div>
+
+      <div class="calc-results-box">
+        <h3>Monthly principal &amp; interest</h3>
+        <div class="calc-row total">
+          <span class="lab">Monthly P&amp;I</span>
+          <span class="val" id="outPI">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Loan amount</span>
+          <span class="val" id="outLoan">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Total interest over the life of the loan</span>
+          <span class="val" id="outInterest">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Total paid (principal + interest)</span>
+          <span class="val" id="outTotal">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Payoff date</span>
+          <span class="val" id="outPayoff">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">First year of payments (interest / principal)</span>
+          <span class="val" id="outFirstYear">&ndash;</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>Make it a full PITI estimate</h2>
+      <p>P&amp;I is only part of a monthly payment. Pick a county and we will add the
+      <strong>property tax</strong> on your entered price at that county's effective rate and the
+      <strong>average homeowners insurance premium</strong> for the county (FEMA-based data),
+      so you can see the realistic total.</p>
+
+      <div class="search-container">
+        <input type="text" id="countySearch" placeholder="Search for a county (e.g., York, Los Angeles)..." autocomplete="off">
+        <ul id="countyResults" class="search-results"></ul>
+      </div>
+      <p class="calc-loading" id="loadingNote">Loading county data&hellip;</p>
+
+      <div class="calc-results-box" id="pitiBox" style="display:none;">
+        <h3 id="pitiCountyName">Estimated monthly PITI</h3>
+        <div class="calc-row">
+          <span class="lab">Principal &amp; interest</span>
+          <span class="val" id="pitiPI">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Property tax (your price &times; county effective rate)</span>
+          <span class="val" id="pitiTax">&ndash;</span>
+        </div>
+        <div class="calc-row">
+          <span class="lab">Homeowners insurance (county average)</span>
+          <span class="val" id="pitiIns">&ndash;</span>
+        </div>
+        <div class="calc-row total">
+          <span class="lab">Total monthly PITI</span>
+          <span class="val" id="pitiTotal">&ndash;</span>
+        </div>
+        <p class="calc-hint">Tax and insurance figures are county averages from public data. Your actual escrow amounts will vary by property.</p>
+      </div>
+
+      <noscript>
+        <p>This interactive calculator requires JavaScript. You can still browse full monthly
+        payment breakdowns, amortization schedules, and county-level PITI data on the
+        <a href="https://mortgage.dataindp.com">Mortgage platform</a>.</p>
+      </noscript>
+    </div>
+
+    <div class="content-section">
+      <h2>How this calculator works</h2>
+      <p>The monthly principal-and-interest figure uses the standard amortization formula for a
+      fixed-rate loan: <strong>P&amp;I = L &times; [r(1+r)<sup>n</sup>] / [(1+r)<sup>n</sup> &minus; 1]</strong>,
+      where L is the loan amount, r is the monthly interest rate, and n is the number of payments.
+      Total interest is the sum of all payments minus the loan amount, and the payoff date is
+      today's date shifted forward by the loan term.</p>
+      <p>The <strong>first-year line</strong> splits the first twelve payments into the interest portion
+      and the principal portion. Early in a loan, most of each payment is interest — a 30-year loan
+      at 7% spends more than two-thirds of its first-year payments on interest.</p>
+      <p>The interest rate is prefilled with the current <strong>30-year fixed average from FRED</strong>.
+      If your quote differs, change it — even a quarter point moves the payment noticeably.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Where the data comes from</h2>
+      <p>Mortgage rates come from <strong>FRED (MORTGAGE30US)</strong>. County effective property tax
+      rates come from <strong>U.S. Census Bureau (ACS)</strong> data and county insurance premiums from
+      FEMA-based premium estimates — the same datasets that power our
+      <a href="https://housing.dataindp.com">housing platform</a> and
+      <a href="https://mortgage.dataindp.com">mortgage tools</a>. For formulas and caveats, see the
+      <a href="/methodology.html">methodology page</a>.</p>
+      <p style="margin-top:18px;"><a class="calc-cta" href="https://mortgage.dataindp.com/">See full county-by-county mortgage data &rarr;</a></p>
+      <p>This tool is for education and research. It is not financial advice.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+      <p style="font-size: 0.9em; color: #666; margin: 0;">
+        <strong>Data Analysis &amp; Editorial Team:</strong> This page is maintained by the Data in DP research team.<br>
+        If you spot a data discrepancy, please <a href="/contact.html" style="color: var(--primary);">contact us</a>.
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Data in DP. All rights reserved.</p>
+      <p>
+        <a href="/calculators.html">Calculators</a> | <a href="/about.html">About</a> | <a href="/methodology.html">Methodology</a> | <a href="/guides/">Guides</a> |
+        <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a> | <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var HOUSING_URL = 'https://housing.dataindp.com/data/dashboard_data.json';
+    var INSURANCE_URL = 'https://insurance.dataindp.com/data/dashboard_insurance.json';
+
+    var housingCounties = {};   // slug -> county record
+    var insuranceByFips = {};   // fips -> { premium }
+    var selectedCounty = null;
+    var downUnit = 'pct';
+
+    function $(id) { return document.getElementById(id); }
+
+    function money(v) {
+      if (!isFinite(v)) return '–';
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtDate(iso) {
+      try {
+        var datePart = String(iso).split('T')[0];
+        var d = new Date(datePart + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (e) { return ''; }
+    }
+
+    function num(el) {
+      var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+      return isFinite(v) ? v : NaN;
+    }
+
+    // ---- County search (same interaction pattern as the homepage dashboard) ----
+    function setupSearch(inputId, listId, onSelect) {
+      var input = $(inputId);
+      var list = $(listId);
+      var sorted = Object.keys(housingCounties).sort(function (a, b) {
+        return housingCounties[a].name.localeCompare(housingCounties[b].name);
+      });
+
+      function renderOptions(query) {
+        var q = (query || '').toLowerCase();
+        var filtered = sorted.filter(function (slug) {
+          return housingCounties[slug].name.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 100);
+        list.innerHTML = filtered.length === 0
+          ? '<li style="color:#999;cursor:default;">No counties found</li>'
+          : filtered.map(function (slug) {
+              return '<li data-slug="' + slug + '">' + housingCounties[slug].name + '</li>';
+            }).join('');
+        list.style.display = 'block';
+      }
+
+      input.addEventListener('focus', function () { renderOptions(input.value); });
+      input.addEventListener('input', function () { renderOptions(input.value); });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.search-container')) list.style.display = 'none';
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (li && li.dataset.slug) {
+          input.value = housingCounties[li.dataset.slug].name;
+          list.style.display = 'none';
+          onSelect(li.dataset.slug);
+        }
+      });
+    }
+
+    // ---- Core amortization math ----
+    function loanInputs() {
+      var price = num($('homePrice'));
+      var rate = num($('rateInput'));
+      var years = parseInt($('termSelect').value, 10);
+      var downRaw = num($('downValue'));
+      var down = downUnit === 'pct' ? price * downRaw / 100 : downRaw;
+      if (down < 0) down = 0;
+      if (down > price) down = price;
+      return { price: price, rate: rate, years: years, down: down, loan: price - down };
+    }
+
+    function monthlyPI(loan, annualRatePct, years) {
+      var n = years * 12;
+      var r = annualRatePct / 100 / 12;
+      if (!(loan > 0) || !(n > 0)) return 0;
+      if (r <= 0) return loan / n;
+      return loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
+    function payoffDate(years) {
+      var d = new Date();
+      d.setMonth(d.getMonth() + years * 12);
+      return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    }
+
+    function firstYearSplit(loan, annualRatePct, years) {
+      var n = years * 12;
+      var r = annualRatePct / 100 / 12;
+      var pmt = monthlyPI(loan, annualRatePct, years);
+      if (!(loan > 0) || !(n > 0)) return { interest: 0, principal: 0 };
+      if (r <= 0) return { interest: 0, principal: Math.min(pmt * 12, loan) };
+      var balance12 = loan * Math.pow(1 + r, 12) - pmt * ((Math.pow(1 + r, 12) - 1) / r);
+      var principalPaid = loan - Math.max(balance12, 0);
+      var interestPaid = pmt * 12 - principalPaid;
+      return { interest: Math.max(interestPaid, 0), principal: Math.max(principalPaid, 0) };
+    }
+
+    function render() {
+      var inp = loanInputs();
+      var priceOk = inp.price > 0;
+      var pmt = priceOk ? monthlyPI(inp.loan, inp.rate, inp.years) : 0;
+      var totalPaid = pmt * inp.years * 12;
+
+      $('outPI').textContent = priceOk ? money(pmt) : '–';
+      $('outLoan').textContent = priceOk ? money(inp.loan) : '–';
+      $('outInterest').textContent = priceOk ? money(totalPaid - inp.loan) : '–';
+      $('outTotal').textContent = priceOk ? money(totalPaid) : '–';
+      $('outPayoff').textContent = priceOk ? payoffDate(inp.years) : '–';
+
+      if (priceOk) {
+        var fy = firstYearSplit(inp.loan, inp.rate, inp.years);
+        $('outFirstYear').textContent = money(fy.interest) + ' / ' + money(fy.principal);
+      } else {
+        $('outFirstYear').textContent = '–';
+      }
+      renderPITI(inp, pmt);
+    }
+
+    function renderPITI(inp, pmt) {
+      var box = $('pitiBox');
+      if (!selectedCounty) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+
+      var c = selectedCounty;
+      var insRec = insuranceByFips[c.fips];
+      var monthlyTax = inp.price > 0 && c.tax_rate != null ? inp.price * (c.tax_rate / 100) / 12 : 0;
+      var monthlyIns = insRec && insRec.premium != null ? insRec.premium / 12 : 0;
+      var total = pmt + monthlyTax + monthlyIns;
+
+      $('pitiCountyName').textContent = 'Estimated monthly PITI — ' + c.name;
+      $('pitiPI').textContent = money(pmt);
+      $('pitiTax').textContent = c.tax_rate != null ? money(monthlyTax) : 'N/A';
+      $('pitiIns').textContent = insRec && insRec.premium != null ? money(monthlyIns) : 'N/A';
+      $('pitiTotal').textContent = money(total);
+    }
+
+    // ---- Buttons & inputs ----
+    ['homePrice', 'downValue', 'rateInput', 'termSelect'].forEach(function (id) {
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+
+    function setUnit(unit) {
+      downUnit = unit;
+      $('unitPct').className = unit === 'pct' ? 'active' : '';
+      $('unitUsd').className = unit === 'usd' ? 'active' : '';
+      render();
+    }
+    $('unitPct').addEventListener('click', function () { setUnit('pct'); });
+    $('unitUsd').addEventListener('click', function () { setUnit('usd'); });
+
+    // ---- Load data ----
+    function showDataError() {
+      $('loadingNote').textContent = 'Data is currently unavailable. The P&I calculator above still works with your own numbers — county tax and insurance estimates need the data feed.';
+      $('dataAsOf').textContent = 'Data is currently unavailable';
+      $('loadingNote').className = 'calc-error';
+    }
+
+    Promise.all([
+      fetch(HOUSING_URL).then(function (r) { if (!r.ok) throw new Error('housing'); return r.json(); }),
+      fetch(INSURANCE_URL).then(function (r) { if (!r.ok) throw new Error('insurance'); return r.json(); })
+    ]).then(function (results) {
+      var housing = results[0];
+      var insurance = results[1];
+
+      housingCounties = housing.counties || {};
+      Object.keys(insurance.counties || {}).forEach(function (k) {
+        var rec = insurance.counties[k];
+        insuranceByFips[rec.fips] = rec;
+      });
+
+      var meta = housing.metadata || {};
+      var asOf = fmtDate(meta.generated_at);
+      if (asOf) $('dataAsOf').textContent = 'Data as of ' + asOf + ' · Source: housing.dataindp.com';
+      else $('dataAsOf').textContent = 'Source: housing.dataindp.com';
+
+      var rate = parseFloat(meta.mortgage_rate_30yr);
+      if (isFinite(rate) && rate > 0) {
+        $('rateInput').value = rate;
+        var note = '30-year fixed average';
+        if (meta.mortgage_rate_asof) {
+          note += ' as of ' + fmtDate(meta.mortgage_rate_asof);
+        }
+        $('rateNote').textContent = note + ' (FRED) — edit to use your quoted rate';
+      }
+
+      $('loadingNote').style.display = 'none';
+      setupSearch('countySearch', 'countyResults', function (slug) {
+        selectedCounty = housingCounties[slug];
+        render();
+      });
+      render();
+    }).catch(function (err) {
+      console.error('Data load failed:', err);
+      showDataError();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
