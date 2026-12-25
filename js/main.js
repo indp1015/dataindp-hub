@@ -4,7 +4,7 @@ document.querySelectorAll('.currentYear').forEach(el => el.textContent = CURRENT
 let dashboardData = {};
 let globalMortgageRate = 7.0;
 
-// 🌟 유틸리티: 이름 축약
+// Utility: shorten county names
 const STATE_ABBR = { 'alabama':'AL','alaska':'AK','arizona':'AZ','arkansas':'AR','california':'CA','colorado':'CO','connecticut':'CT','delaware':'DE','district-of-columbia':'DC','florida':'FL','georgia':'GA','hawaii':'HI','idaho':'ID','illinois':'IL','indiana':'IN','iowa':'IA','kansas':'KS','kentucky':'KY','louisiana':'LA','maine':'ME','maryland':'MD','massachusetts':'MA','michigan':'MI','minnesota':'MN','mississippi':'MS','missouri':'MO','montana':'MT','nebraska':'NE','nevada':'NV','new-hampshire':'NH','new-jersey':'NJ','new-mexico':'NM','new-york':'NY','north-carolina':'NC','north-dakota':'ND','ohio':'OH','oklahoma':'OK','oregon':'OR','pennsylvania':'PA','rhode-island':'RI','south-carolina':'SC','south-dakota':'SD','tennessee':'TN','texas':'TX','utah':'UT','vermont':'VT','virginia':'VA','washington':'WA','west-virginia':'WV','wisconsin':'WI','wyoming':'WY','puerto-rico':'PR' };
 const STATE_KEYS_SORTED = Object.keys(STATE_ABBR).sort((a, b) => b.length - a.length);
 
@@ -21,7 +21,7 @@ function nameFromSlug(slug) {
 }
 function fmt1(v) { return (v == null || isNaN(v)) ? '–' : (Math.round(v * 10) / 10).toFixed(1); }
 
-// 🌟 1. Top Livability 렌더링
+// 1. Top livability rendering
 function renderTopLivability(top) {
   const container = document.getElementById('livabilityCards');
   container.innerHTML = top.map((row, i) => {
@@ -51,20 +51,20 @@ async function fetchTopLivability() {
   } catch (e) { console.error(e); }
 }
 
-// 🌟 2. 모기지 금리 차트 렌더링
+// 2. Mortgage rate chart rendering
 async function renderMortgageChart() {
   try {
-    // 🆕 새로 생성된 차트용 JSON 파일 호출
+    // Fetch the JSON file for the newly created chart
     const res = await fetch('https://housing.dataindp.com/data/mortgage_trends.json');
     if (!res.ok) throw new Error('Chart data not found');
     const data = await res.json();
     
-    // 데이터 구조에 맞게 추출 (trends 배열 안에 date, value)
+    // Extract per data structure (date, value inside trends array)
     const observations = data.trends || [];
     if (observations.length === 0) throw new Error('No observation data');
 
     const labels = observations.map(d => d.date);
-    // 🌟 문자열을 실수(float)로 변환하여 차트 오류 방지
+    // Convert strings to floats to avoid chart errors
     const values = observations.map(d => parseFloat(d.value)); 
 
     const ctx = document.getElementById('mortgageChart');
@@ -111,7 +111,7 @@ async function renderMortgageChart() {
       }
     });
 
-    // 🆕 차트 데이터 최신 날짜 표시 (데이터가 얼마나 최신인지 알려줌)
+    // Show the latest date of the chart data (freshness indicator)
     const trendNote = document.getElementById('mortgage-trend-note');
     if (trendNote && observations.length > 0) {
       const lastObs = observations[observations.length - 1];
@@ -120,7 +120,7 @@ async function renderMortgageChart() {
     }
   } catch (e) { 
     console.error('Chart error', e); 
-    // 🆕 데이터가 없을 경우 차트 영역에 안내 문구 표시
+    // Show a notice in the chart area when data is missing
     const chartContainer = document.getElementById('mortgageChart').parentElement;
     if (chartContainer) {
       chartContainer.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#888;font-size:0.9em;">Chart data currently unavailable.</div>';
@@ -128,7 +128,7 @@ async function renderMortgageChart() {
   }
 }
 
-// 🌟 3. 대시보드 데이터 Fetch 및 병합
+// 3. Dashboard data fetch and merge
 async function fetchDashboardData() {
   try {
     const [housingRes, insRes, solarRes] = await Promise.all([
@@ -146,7 +146,7 @@ async function fetchDashboardData() {
     dashboardData = housingJson.counties || {};
     globalMortgageRate = housingJson.metadata.mortgage_rate_30yr || globalMortgageRate;
 
-    // 🆕 최신 금리 표시 (사용자가 금리 데이터의 최신성을 알 수 있게)
+    // Show the latest rate (lets users see rate data freshness)
     const rateNote = document.getElementById('dash-rate-note');
     if (rateNote) {
       let rateText = `30-Yr Fixed Rate: ${globalMortgageRate}%`;
@@ -159,13 +159,13 @@ async function fetchDashboardData() {
       rateNote.style.display = 'inline';
     }
 
-    // 🆕 최신 업데이트 날짜 표시
+    // Show the latest update date
     if (housingJson.metadata.generated_at) {
       const dateObj = new Date(housingJson.metadata.generated_at);
       document.getElementById('last-updated').textContent = `Data updated: ${dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
     }
 
-    // 보험 및 태양광 병합
+    // Merge insurance and solar data
     const insByFips = {};
     if (insJson.counties) Object.values(insJson.counties).forEach(item => insByFips[item.fips] = item);
     const solarByFips = {};
@@ -184,14 +184,14 @@ async function fetchDashboardData() {
       }
     });
 
-    // 🆕 Did You Know 사실 추출
+    // Extract "Did You Know" facts
     generateDidYouKnow();
 
-    // 검색 로직 세팅
+    // Set up search logic
     setupSearch('countySearch1', 'countyResults1', (slug) => updateDashboard(slug, 1));
     setupSearch('countySearch2', 'countyResults2', (slug) => updateDashboard(slug, 2));
 
-    // 초기값 세팅
+    // Set initial values
     const sortedSlugs = Object.keys(dashboardData).sort((a, b) => dashboardData[a].name.localeCompare(dashboardData[b].name));
     if (sortedSlugs.length > 0) {
       document.getElementById('countySearch1').value = dashboardData[sortedSlugs[0]].name;
@@ -204,7 +204,7 @@ async function fetchDashboardData() {
   }
 }
 
-// 🌟 4. 검색 기능 셋업
+// 4. Search setup
 function setupSearch(inputId, listId, onSelect) {
   const input = document.getElementById(inputId);
   const list = document.getElementById(listId);
@@ -230,12 +230,12 @@ function setupSearch(inputId, listId, onSelect) {
   });
 }
 
-// 🌟 5. 대시보드 UI 업데이트 (비교 로직 포함)
+// 5. Dashboard UI update (with comparison logic)
 function updateDashboard(slug, panelNum = 1) {
   const data = dashboardData[slug];
   if (!data) return;
 
-  // UI 패널 보이기 처리
+  // Show UI panels
   if (panelNum === 2) {
     document.getElementById('panel-2').style.display = 'flex';
     document.getElementById('dashboardGrid').style.gridTemplateColumns = '1fr 1fr';
@@ -253,7 +253,7 @@ function updateDashboard(slug, panelNum = 1) {
   document.getElementById(`dash-market-score${suffix}`).textContent = data.market_score ? data.market_score.toFixed(1) + ' / 100' : 'N/A';
   document.getElementById(`dash-livability${suffix}`).textContent = data.livability ? data.livability.toFixed(1) + ' / 100' : 'N/A';
 
-  // PITI 계산
+  // PITI calculation
   const price = data.home_price;
   const loanAmount = price * 0.8;
   const monthlyRate = (globalMortgageRate / 100) / 12;
@@ -277,7 +277,7 @@ function updateDashboard(slug, panelNum = 1) {
   document.getElementById(`dash-monthly-ins${suffix}`).textContent = data.insurance_annual ? '$' + roundedIns.toLocaleString() : 'N/A';
   document.getElementById(`dash-piti-total${suffix}`).textContent = '$' + totalPITI.toLocaleString();
 
-  // 분석 텍스트 (Primary 카운티만 상세 분석 생성)
+  // Analysis text (detailed analysis for the primary county only)
   if (panelNum === 1) {
     let analysis = `<strong>Analysis for ${data.name}:</strong> The median home price is $${price.toLocaleString()}. `;
     analysis += `With a property tax rate of ${data.tax_rate ? data.tax_rate.toFixed(2) + '%' : 'N/A'}, taxes add about $${roundedTax.toLocaleString()} per month. `;
@@ -289,7 +289,7 @@ function updateDashboard(slug, panelNum = 1) {
   }
 }
 
-// 🌟 6. Did You Know 데이터 하이라이트 생성
+// 6. "Did You Know" data highlight generation
 function generateDidYouKnow() {
   let highestTax = { name: '', val: 0 };
   let bestSolar = { name: '', val: 999 };
@@ -307,7 +307,7 @@ function generateDidYouKnow() {
     `Did you know? In <strong>${worstSolar.name}</strong>, the solar payback period can stretch up to <strong>${worstSolar.val.toFixed(1)} years</strong> due to lower electricity rates or less sunlight.`
   ];
 
-  // 랜덤하게 하나 선택하여 표시
+  // Pick one at random and display it
   const randomFact = facts[Math.floor(Math.random() * facts.length)];
   document.getElementById('did-you-know-text').innerHTML = randomFact;
 }
@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     item.addEventListener('click', () => item.parentElement.classList.toggle('active'));
   });
 
-  // 🆕 위치 기반 카운티 자동 선택 기능
+  // Location-based county auto-selection
   const locationBtn = document.getElementById('useLocationBtn');
   if (locationBtn) {
     locationBtn.addEventListener('click', (e) => {
@@ -338,18 +338,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const { latitude, longitude } = position.coords;
         
         try {
-          // FCC API를 사용하여 위도/경도를 카운티 FIPS 코드로 변환
+          // Use the FCC API to convert lat/lon to a county FIPS code
           const res = await fetch(`https://geo.fcc.gov/api/census/area?lat=${latitude}&lon=${longitude}&format=json`);
           const data = await res.json();
           
           if (data.results && data.results.length > 0) {
             const fips = data.results[0].county_fips;
             
-            // FIPS 코드를 기반으로 우리 데이터에서 해당 카운티 찾기
+            // Find the matching county in our data by FIPS code
             const matchedSlug = Object.keys(dashboardData).find(slug => dashboardData[slug].fips === fips);
             
             if (matchedSlug) {
-              // 검색창에 이름 표시 및 대시보드 업데이트
+              // Show the name in the search box and update the dashboard
               document.getElementById('countySearch1').value = dashboardData[matchedSlug].name;
               updateDashboard(matchedSlug, 1);
             } else {
